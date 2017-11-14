@@ -7,3 +7,4 @@
 |Score System (loss)|Improved Objective: Random delivery place, Arrows for current objective||
 |Resource generator/spawner||
 |Input manager for (4x X360)||
+*“SHOULD BE EASY TO DO“* – Sven Santema
