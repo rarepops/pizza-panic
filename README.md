@@ -1,4 +1,7 @@
 # deliver-this
+
+What the fuck to do
+-------------------
 |Need to have|Want to have|Nice to have|
 |------------|:------------:|------------:|
 |Vehicle Handling|Procedual Made City: `Roads`, `Buildings`|Scale amount of players|
@@ -9,4 +12,10 @@
 |Input manager for (4x X360)||
 
 
-*“SHOULD BE EASY TO DO“* – Sven Santema
+***“SHOULD BE EASY TO DO“* – Sven Santema**
+
+Inspiration
+-----------
+https://www.youtube.com/watch?v=nKa9Cyi0Ijs
+
+https://www.youtube.com/watch?v=rp3VJvSkV8A
