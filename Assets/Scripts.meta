@@ -1,9 +1,18 @@
 fileFormatVersion: 2
+<<<<<<< HEAD
 guid: fe16b195a891e0e4aab2db072e4cb535
 folderAsset: yes
 timeCreated: 1510744703
 licenseType: Free
 DefaultImporter:
+=======
+guid: df42cd417cbddda49b0ae9fd3f999a84
+folderAsset: yes
+timeCreated: 1510835628
+licenseType: Free
+DefaultImporter:
+  externalObjects: {}
+>>>>>>> 0f18b13dd6d85badad77c8f4a69ed78766b265c2
   userData: 
   assetBundleName: 
   assetBundleVariant: 
