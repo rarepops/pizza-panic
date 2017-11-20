@@ -9,8 +9,10 @@ using UnityEngine;
 public class Vehicle : MonoBehaviour
 {
     public float maxTorque = 100;
-
+    public float maxBreakTorque = 200;
     public float maxSteeringAngle = 45;
+    [Tooltip("How fast the wheels will turn. In angles per second.")]
+    public float steeringResponse = 90;
 
     [Tooltip("Left = More Forward bias. Right = More Rear bias. Epsilon = 0.1")]
     [Range(0f, 1f)]
@@ -72,10 +74,10 @@ public class Vehicle : MonoBehaviour
         }
     }
 
-    private GameObject m_wFR;
-    private GameObject m_wFL;
-    private GameObject m_wRR;
-    private GameObject m_wRL;
+    private WheelCollider m_wFR;
+    private WheelCollider m_wFL;
+    private WheelCollider m_wRR;
+    private WheelCollider m_wRL;
 
 
 
@@ -89,11 +91,11 @@ public class Vehicle : MonoBehaviour
                 {
                     if (wheel.name.ToLower().Contains("right"))
                     {
-                        m_wFR = wheel.GetChild(0).gameObject;
+                        m_wFR = wheel.GetChild(0).gameObject.GetComponent<WheelCollider>();
                     }
                     else if (wheel.name.ToLower().Contains("left"))
                     {
-                        m_wFL = wheel.GetChild(0).gameObject;
+                        m_wFL = wheel.GetChild(0).gameObject.GetComponent<WheelCollider>();
                     }
                 }
             }
@@ -103,11 +105,11 @@ public class Vehicle : MonoBehaviour
                 {
                     if (wheel.name.ToLower().Contains("right"))
                     {
-                        m_wRR = wheel.GetChild(0).gameObject;
+                        m_wRR = wheel.GetChild(0).gameObject.GetComponent<WheelCollider>();
                     }
                     else if (wheel.name.ToLower().Contains("left"))
                     {
-                        m_wRL = wheel.GetChild(0).gameObject;
+                        m_wRL = wheel.GetChild(0).gameObject.GetComponent<WheelCollider>();
                     }
                 }
             }
@@ -116,19 +118,38 @@ public class Vehicle : MonoBehaviour
 
     private void Update()
     {
-        if (Drive == DriveType.AWD || Drive == DriveType.RWD)
+        //Debug.Log("Forward: " + ForwardSplitRatio * 100 + " Rear: " + RearSplitRatio * 100);
+
+        if (Input.GetKey(KeyCode.A))
         {
-            m_wRL.GetComponent<WheelCollider>().motorTorque = maxTorque * RearSplitRatio;
-            m_wRR.GetComponent<WheelCollider>().motorTorque = maxTorque * RearSplitRatio;
+            Steer(-1);
         }
-        if (Drive == DriveType.AWD || Drive == DriveType.FWD)
+        else if (Input.GetKey(KeyCode.D))
         {
-            m_wFL.GetComponent<WheelCollider>().motorTorque = maxTorque * ForwardSplitRatio;
-            m_wFR.GetComponent<WheelCollider>().motorTorque = maxTorque * ForwardSplitRatio;
+            Steer(1);
+        }
+        else
+        {
+            Steer(0);
         }
 
-        Debug.Log("Forward: " + ForwardSplitRatio * 100 + " Rear: " + RearSplitRatio * 100);
+        if (Input.GetKey(KeyCode.S))
+        {
+            Break(1);
+        }
+        else
+        {
+            Break(0);
+        }
 
+        if (Input.GetKey(KeyCode.W))
+        {
+            Accelerate(1);
+        }
+        else
+        {
+            Accelerate(0);
+        }
     }
 
     /// <summary>
@@ -137,12 +158,28 @@ public class Vehicle : MonoBehaviour
     /// <param name="amount">Normalized between 0 and 1. 1 = max acceleration.</param>
     public void Accelerate(float amount = 1)
     {
-
-    }
-
-    private void Decelerate()
-    {
-
+        if (Drive == DriveType.AWD || Drive == DriveType.RWD)
+        {
+            if (m_wRR)
+            {
+                m_wRR.GetComponent<WheelCollider>().motorTorque = maxTorque * RearSplitRatio * amount;
+            }
+            if (m_wRL)
+            {
+                m_wRL.GetComponent<WheelCollider>().motorTorque = maxTorque * RearSplitRatio * amount;
+            }
+        }
+        if (Drive == DriveType.AWD || Drive == DriveType.FWD)
+        {
+            if (m_wFR)
+            {
+                m_wFR.GetComponent<WheelCollider>().motorTorque = maxTorque * ForwardSplitRatio * amount;
+            }
+            if (m_wFL)
+            {
+                m_wFL.GetComponent<WheelCollider>().motorTorque = maxTorque * ForwardSplitRatio * amount;
+            }
+        }
     }
 
     /// <summary>
@@ -151,7 +188,22 @@ public class Vehicle : MonoBehaviour
     /// <param name="amount">Normalized between 0 and 1. 1 = max breaking.</param>
     public void Break(float amount = 1)
     {
-
+        if (m_wFR)
+        {
+            m_wFR.brakeTorque = amount * maxBreakTorque;
+        }
+        if (m_wFL)
+        {
+            m_wFL.brakeTorque = amount * maxBreakTorque;
+        }
+        if (m_wRR)
+        {
+            m_wRR.brakeTorque = amount * maxBreakTorque;
+        }
+        if (m_wRL)
+        {
+            m_wRL.brakeTorque = amount * maxBreakTorque;
+        }
     }
 
     /// <summary>
@@ -161,6 +213,13 @@ public class Vehicle : MonoBehaviour
     /// <param name="amount">Normalized between 0 and 1. 1 = max steering.</param>
     public void Steer(float direction, float amount = 1)
     {
-
+        if (m_wFR)
+        {
+            m_wFR.steerAngle = Mathf.MoveTowards(m_wFR.steerAngle, maxSteeringAngle * direction, steeringResponse * Time.deltaTime);
+        }
+        if (m_wFL)
+        {
+            m_wFL.steerAngle = Mathf.MoveTowards(m_wFL.steerAngle, maxSteeringAngle * direction, steeringResponse * Time.deltaTime);
+        }
     }
 }
