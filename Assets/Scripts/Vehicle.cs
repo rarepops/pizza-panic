@@ -5,9 +5,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using XInputDotNetPure; // Required in C#
 
 public class Vehicle : MonoBehaviour
 {
+	//XInputVaribles, 
+	GamePadState state;
+	GamePadState prevState;
+	private PlayerIndex playerIndex = PlayerIndex.One;
+
     public float maxTorque = 100;
     public float maxBreakTorque = 200;
     public float maxSteeringAngle = 45;
@@ -116,40 +122,60 @@ public class Vehicle : MonoBehaviour
         }
     }
 
+	//Displays the stick values
+	void OnGUI()
+	{
+		string text = string.Format ("Controller {0}\n", playerIndex);
+		text += string.Format("Sticks \t Left \t {0}  {1} \n \t Right \t {2}  {3}\n", state.ThumbSticks.Left.X, state.ThumbSticks.Left.Y, state.ThumbSticks.Right.X, state.ThumbSticks.Right.Y);
+		GUI.Label(new Rect(0, 0, Screen.width, Screen.height), text);
+	}
+
     private void Update()
     {
         //Debug.Log("Forward: " + ForwardSplitRatio * 100 + " Rear: " + RearSplitRatio * 100);
 
-        if (Input.GetKey(KeyCode.A))
-        {
-            Steer(-1);
-        }
-        else if (Input.GetKey(KeyCode.D))
-        {
-            Steer(1);
-        }
-        else
-        {
-            Steer(0);
-        }
+		//Update the controller state
+		prevState = state;
+		state = GamePad.GetState(playerIndex);
 
-        if (Input.GetKey(KeyCode.S))
-        {
-            Break(1);
-        }
-        else
-        {
-            Break(0);
-        }
 
-        if (Input.GetKey(KeyCode.W))
-        {
-            Accelerate(1);
-        }
-        else
-        {
-            Accelerate(0);
-        }
+		Steer (state.ThumbSticks.Right.X); 
+		if(state.ThumbSticks.Right.Y > 0){
+			Accelerate (state.ThumbSticks.Right.Y);
+		} else {
+			Break (state.ThumbSticks.Right.Y); 
+		}
+
+//        if (Input.GetKey(KeyCode.A))
+//        {
+//            Steer(-1);
+//        }
+//        else if (Input.GetKey(KeyCode.D))
+//        {
+//            Steer(1);
+//        }
+//        else
+//        {
+//            Steer(0);
+//        }
+//
+//        if (Input.GetKey(KeyCode.S))
+//        {
+//            Break(1);
+//        }
+//        else
+//        {
+//            Break(0);
+//        }
+//
+//        if (Input.GetKey(KeyCode.W))
+//        {
+//            Accelerate(1);
+//        }
+//        else
+//        {
+//            Accelerate(0);
+//        }
     }
 
     /// <summary>

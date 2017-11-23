@@ -3,9 +3,8 @@ using XInputDotNetPure; // Required in C#
 
 public class XInputTestCS : MonoBehaviour
 {
-    bool playerIndexSet = true;
     public PlayerIndex playerIndex;
-	public int guiOffSet = 100;
+	public int guiOffSet = 150;
     GamePadState state;
     GamePadState prevState;
 
