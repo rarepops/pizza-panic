@@ -18,13 +18,12 @@ public class CameraSplitter : MonoBehaviour
 	}
 
     [ContextMenu("Set Cameras")]
-    public void TEST()
+    internal void UpdateCameras()
     {
-
-        SetupCameras(cameraAmount);
+        ConfigureCameras(cameraAmount);
     }
 
-    public void SetupCameras(int amount)
+    public void ConfigureCameras(int amount)
     {
         cameraAmount = amount;
 
