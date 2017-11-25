@@ -6,81 +6,82 @@ using UnityEngine;
 
 public static class RoadKernels
 {
-    public static float[] crossKernel =
+    public readonly static float[] crossKernel =  
     {
-        0.0f, 1.0f, 0.0f,
-        1.0f, 1.0f, 1.0f,
-        0.0f, 1.0f, 0.0f
+        1,0,1,
+        0,0,0,
+        1,0,1
     };
 
-    public static float[] straightVerticalKernel =
+    public readonly static float[] straightVerticalKernel =
     {
-        1.0f, 0.0f, 1.0f, 
-        1.0f, 0.0f, 1.0f, 
-        1.0f, 0.0f, 1.0f
+        1,0,1,
+        1,0,1,
+        1,0,1
     };
 
-    public static float[] straightHorizontalKernel =
+    public readonly static float[] straightHorizontalKernel =
     {
-        1.0f, 1.0f, 1.0f, 
-        0.0f, 0.0f, 0.0f, 
-        1.0f, 1.0f, 1.0f
+        1,1,1,
+        0,0,0,
+        1,1,1
     };
 
-    public static float[] turnNorthWestKernel =
+    public readonly static float[] turnNorthWestKernel =
     {
-        0.0f, 1.0f, 0.0f, 
-        1.0f, 1.0f, 0.0f, 
-        0.0f, 0.0f, 0.0f
+        1,0,1,
+        0,0,1,
+        1,1,1,
     };
 
-    public static float[] turnNorthEastKernel =
+    public readonly static float[] turnNorthEastKernel =
     {
-        0.0f, 1.0f, 0.0f,
-        1.0f, 1.0f, 0.0f, 
-        0.0f, 0.0f, 0.0f
+        1,0,1,
+        1,0,0,
+        1,1,1
     };
 
-    public static float[] turnSouthWestKernel =
+    public readonly static float[] turnSouthWestKernel =
     {
-        0.0f, 0.0f, 0.0f, 
-        1.0f, 1.0f, 0.0f, 
-        0.0f, 1.0f, 0.0f
+        1,1,1,
+        0,0,1,
+        1,0,1
+
     };
 
-    public static float[] turnSouthEastKernel =
+    public readonly static float[] turnSouthEastKernel =
     {
-        0.0f, 0.0f, 0.0f, 
-        0.0f, 1.0f, 1.0f, 
-        0.0f, 1.0f, 0.0f
+        1,1,1,
+        1,0,0,
+        1,0,1
     };
 
-    public static float[] splitNorthWestSouthKernel =
+    public readonly static float[] splitNorthWestSouthKernel =
     {
-        0.0f, 1.0f, 0.0f, 
-        1.0f, 1.0f, 0.0f, 
-        0.0f, 1.0f, 0.0f
+        1,0,1,
+        0,0,1,
+        1,0,1
     };
 
-    public static float[] splitNorthEastSouthKernel =
+    public readonly static float[] splitNorthEastSouthKernel =
     {
-        0.0f, 1.0f, 0.0f, 
-        0.0f, 1.0f, 1.0f, 
-        0.0f, 1.0f, 0.0f
+        1,0,1,
+        1,0,0,
+        1,0,1
     };
 
-    public static float[] splitWestNorthEastKernel =
+    public readonly static float[] splitWestNorthEastKernel =
     {
-        0.0f, 1.0f, 0.0f, 
-        1.0f, 1.0f, 1.0f, 
-        0.0f, 0.0f, 0.0f
+        1,0,1,
+        0,0,0,
+        1,1,1
     };
 
-    public static float[] splitWestSouthEastKernel =
+    public readonly static float[] splitWestSouthEastKernel =
     {
-        0.0f, 0.0f, 0.0f, 
-        1.0f, 1.0f, 1.0f, 
-        0.0f, 1.0f, 0.0f
+        1,1,1,
+        0,0,0,
+        1,0,1
     };
 }
 
