@@ -19,13 +19,17 @@ public class Exchange : MonoBehaviour
         //(FRANS) Look into the mechanic of Exchange
         if(collision.gameObject.CompareTag("Player"))
         {
-            GameObject theirResource = collision.gameObject.GetComponent<Objective>().pickupSpot.GetChild(0).gameObject;
-            if (!theirResource) return;
-
-            GameObject myResource = pickupSpot.GetChild(0).gameObject;
-            if (!myResource) return;
-
-
+            if (pickupSpot.childCount >= 1)
+            {
+                // Drop everything, just in case we picked up more than one
+                for (int i = pickupSpot.childCount - 1; i >= 0; i--)
+                {
+                    GameObject obj = pickupSpot.GetChild(i).gameObject;
+                    obj.transform.parent = null;
+                    obj.GetComponent<Rigidbody>().isKinematic = false;
+                    obj.GetComponent<Rigidbody>().velocity =  GetComponent<Rigidbody>().velocity + (Vector3.up * 6f) + (UnityEngine.Random.onUnitSphere * 2);
+                }
+            }
         }
     }
 }
