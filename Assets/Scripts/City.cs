@@ -18,7 +18,7 @@ public class City : MonoBehaviour {
 		
 	}
 
-    public void Reset()
+    public void ResetPositions()
     {
         factoryPosition = new List<Vector3>();
         spawnPositions = new List<Vector3>();

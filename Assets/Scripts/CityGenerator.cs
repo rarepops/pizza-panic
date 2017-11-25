@@ -18,7 +18,7 @@ public class CityGenerator : MonoBehaviour
     public void GenerateCity()
     {
         city = gameObject.GetComponent<City>();
-        city.Reset();
+        city.ResetPositions();
 
         if (transform.childCount > 0)
         {
