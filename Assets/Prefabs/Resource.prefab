@@ -21,9 +21,9 @@ GameObject:
   - component: {fileID: 4173767061247224}
   - component: {fileID: 33375154554946572}
   - component: {fileID: 65733624406217552}
-  - component: {fileID: 23639326474622654}
   - component: {fileID: 54907453817950398}
   - component: {fileID: 114146988119291576}
+  - component: {fileID: 23671867736059666}
   m_Layer: 0
   m_Name: Resource
   m_TagString: Resource
@@ -37,14 +37,14 @@ Transform:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1353416303052250}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 5.4, y: 0, z: -5.42}
+  m_LocalRotation: {x: -0.00022740391, y: 0.6725525, z: -0.0003400881, w: 0.7400493}
+  m_LocalPosition: {x: -0.048340127, y: 0.6998483, z: 0.13719451}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &23639326474622654
+--- !u!23 &23671867736059666
 MeshRenderer:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
@@ -57,7 +57,13 @@ MeshRenderer:
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: 8e8c889056a1346419a1c98a7df96481, type: 2}
+  - {fileID: 2100000, guid: 7f93f9561f722214c864b463bd382fae, type: 2}
+  - {fileID: 2100000, guid: 75938272258f26347b6a01fdb7249bac, type: 2}
+  - {fileID: 2100000, guid: 4de97a07e7403304da602bef1834c4d5, type: 2}
+  - {fileID: 2100000, guid: 89374ff7ceb20394da3b50e13c405b47, type: 2}
+  - {fileID: 2100000, guid: a0e9eac3008e14a4a8b0e599126e5804, type: 2}
+  - {fileID: 2100000, guid: dbe4aed02596be048ba376606c16e9ed, type: 2}
+  - {fileID: 2100000, guid: 977c888d8fb73c64a82cc7a70d141bb4, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -65,7 +71,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_PreserveUVs: 1
+  m_PreserveUVs: 0
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
   m_SelectedEditorRenderState: 3
@@ -82,7 +88,7 @@ MeshFilter:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1353416303052250}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 4300000, guid: bbcb7555e0f8eb545b460200d93bf46c, type: 3}
 --- !u!54 &54907453817950398
 Rigidbody:
   m_ObjectHideFlags: 1
@@ -108,7 +114,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 0.6, y: 0.1, z: 0.6}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &114146988119291576
 MonoBehaviour:
@@ -121,4 +127,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f0fe2ff70a2c0f4fb928d494b545f03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 3

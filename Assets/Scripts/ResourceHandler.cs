@@ -10,11 +10,15 @@ public class ResourceHandler: MonoBehaviour {
     public GameObject resourcePrefab;
     public List<Resource> resourcePool;    // Resource currently spawned
 
+    private City city;
+
 	// Use this for initialization
 	void Start ()
     {
         resourcePool = new List<Resource>();
         StartCoroutine(InitResources(4));
+
+        city = GetComponent<City>();
 	}
 
     public bool ResourcesAvailable()
@@ -45,7 +49,8 @@ public class ResourceHandler: MonoBehaviour {
 
         for (int i = 0; i < numOfRes; i++)
         {
-            resourcePool.Add(Instantiate(resourcePrefab, transform.position, UnityEngine.Random.rotationUniform).GetComponent<Resource>());
+            Vector3 randFactoryPosition = city.factoryPosition[UnityEngine.Random.Range(0, city.factoryPosition.Count)];
+            resourcePool.Add(Instantiate(resourcePrefab, randFactoryPosition, UnityEngine.Random.rotationUniform).GetComponent<Resource>());
             yield return new WaitForSeconds(1);
         }
     }

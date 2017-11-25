@@ -9,8 +9,8 @@ public class City : MonoBehaviour {
     public List<Vector3> players;
 
 	// Use this for initialization
-	void Start () {
-		
+	void Start ()
+    { 
 	}
 	
 	// Update is called once per frame
