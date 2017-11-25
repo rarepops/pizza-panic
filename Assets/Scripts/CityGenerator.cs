@@ -12,13 +12,18 @@ public class CityGenerator : MonoBehaviour
 
     public Vector3 tileOffset;
 
+    private City city;
+
     [ContextMenu("GEN")]
     public void GenerateCity()
     {
-        if(transform.childCount > 0)
+        city = gameObject.GetComponent<City>();
+        city.Reset();
+
+        if (transform.childCount > 0)
         {
             for (int i = transform.childCount - 1; i >= 0; i--)
-                Destroy(transform.GetChild(i).gameObject);
+                DestroyImmediate(transform.GetChild(i).gameObject);
         }
 
         StartCoroutine(TexToTiles(tex));
@@ -54,10 +59,17 @@ public class CityGenerator : MonoBehaviour
                     collider.size = new Vector3(3f, 0.5f, 3f);
                     collider.center = new Vector3(-1.5f, 0.3f, -1.5f);
 
-                    InstantiateBuilding(childGameObject);
+                    InstantiateBuilding(childGameObject, false);
                 }
                 else
                 {
+                    Color pixel = tex.GetPixel(x, y);
+                    if (pixel.g == 0)
+                        city.spawnPositions.Add(rootGameObject.transform.position + (Vector3.up * 1.25f));
+                    if (pixel.b == 0)
+                        city.factoryPosition.Add(rootGameObject.transform.position + (Vector3.up * 1.25f));
+
+
                     tileColors = tex.GetPixels(x - 1, y - 1, 3, 3);
 
                     InstantiateTile(rootGameObject, tileColors);
@@ -66,11 +78,13 @@ public class CityGenerator : MonoBehaviour
                 }
                 i++;
             }
-            yield return null;
         }
+
         Debug.Log("Tiles: " + i);
 
         Debug.Log("Gen. Time: " + (Time.time - t));
+
+        yield return null;
     }
 
     private void InstantiateTile(GameObject rootGameObject, Color[] colors)
@@ -169,11 +183,11 @@ public class CityGenerator : MonoBehaviour
             collider.size = new Vector3(3f, 0.5f, 3f);
             collider.center = new Vector3(-1.5f, 0.3f, -1.5f);
 
-            InstantiateBuilding(childGameObject);
+            InstantiateBuilding(childGameObject, true);
         }
     }
 
-    void InstantiateBuilding(GameObject root)
+    void InstantiateBuilding(GameObject root, bool objectiveHouse)
     {
         BoxCollider collider = root.transform.parent.gameObject.AddComponent<BoxCollider>();
         collider.size = new Vector3(2, 10, 2);
@@ -182,6 +196,9 @@ public class CityGenerator : MonoBehaviour
         GameObject house = Instantiate(houseBottomPrefabs[UnityEngine.Random.Range(0, houseBottomPrefabs.Length)]);
         house.transform.parent = root.transform;
         house.transform.localPosition = new Vector3(-.5f, 0.5f, -.5f);
+
+        if (objectiveHouse)
+            GetComponent<City>().houses.Add(root.transform.position + (Vector3.up * 1.25f));
 
         int randomMiddle = UnityEngine.Random.Range(0, 2);
         for(int i = 0; i < randomMiddle; i++)
