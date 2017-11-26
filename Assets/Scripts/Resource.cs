@@ -11,7 +11,9 @@ public class Resource : MonoBehaviour {
     {
         type = (ResourceType)Random.Range(0, System.Enum.GetNames(typeof(ResourceType)).Length - 1);
 
-        GetComponent<MeshRenderer>().material.color = colors[(int)type];
+        Color c = GetComponent<MeshRenderer>().material.color;
+        
+        GetComponent<MeshRenderer>().material.color = Color.Lerp(c, colors[(int)type], 0.5f);
 
         gameObject.name = "Resource " + type;
     }
