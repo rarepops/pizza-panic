@@ -13,7 +13,7 @@ public class Resource : MonoBehaviour {
 
         Color c = GetComponent<MeshRenderer>().material.color;
         
-        GetComponent<MeshRenderer>().material.color = Color.Lerp(c, colors[(int)type], 0.5f);
+        GetComponent<MeshRenderer>().material.color = colors[(int)type];
 
         gameObject.name = "Resource " + type;
     }

@@ -16267,7 +16267,7 @@ Prefab:
       objectReference: {fileID: 0}
     - target: {fileID: 4764688774114024, guid: 22bbf7de757afb741ae0f0c4f78204c5, type: 2}
       propertyPath: m_RootOrder
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
         type: 2}
@@ -133788,7 +133788,7 @@ Transform:
   - {fileID: 201474520}
   - {fileID: 1225454808}
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1938884752
 MonoBehaviour:

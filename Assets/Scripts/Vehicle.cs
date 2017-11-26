@@ -144,10 +144,6 @@ public class Vehicle : MonoBehaviour
     private WheelCollider m_wRR;
     private WheelCollider m_wRL;
 
-    //XInputVaribles,
-    private GamePadState state;
-    private GamePadState prevState;
-
     [Space(10)]
     [Header("Monitoring - do not modify below this")]
     [SerializeField]
@@ -216,9 +212,9 @@ public class Vehicle : MonoBehaviour
             }
             else if (comp.name.ToLower().Contains("sound"))
             {
-                foreach(Transform sound in comp)
+                foreach (Transform sound in comp)
                 {
-                    if(sound.name.ToLower().Contains("horn"))
+                    if (sound.name.ToLower().Contains("horn"))
                     {
                         m_hornSource = sound.GetComponent<AudioSource>();
                     }
@@ -227,17 +223,15 @@ public class Vehicle : MonoBehaviour
         }
     }
 
-    //Displays the stick values
-    void OnGUI()
-    {
-        string text = string.Format("Controller {0}\n", playerIndex);
-        text += string.Format("Sticks \t Left \t {0}  {1} \n \t Right \t {2}  {3}\n", state.ThumbSticks.Left.X, state.ThumbSticks.Left.Y, state.ThumbSticks.Right.X, state.ThumbSticks.Right.Y);
-        GUI.Label(new Rect(0, 0, Screen.width, Screen.height), text);
-    }
-
     private void Update()
     {
-        EngineSound();
+		if(m_vehicleResetTimeout > 0) {
+			m_vehicleResetTimeout -= Time.deltaTime;
+		}
+
+		//		Debug.LogWarning(m_vehicleResetTimeout);
+
+		EngineSound();
 
         if (!isBoosting)
         {
@@ -257,70 +251,7 @@ public class Vehicle : MonoBehaviour
             m_currentBoostTime -= Time.deltaTime;
         }
         m_currentBoostTime = Mathf.Clamp(m_currentBoostTime, 0, maxBoostTime);
-
-        if (m_vehicleResetTimeout > 0)
-        {
-            m_vehicleResetTimeout -= Time.deltaTime;
-        }
-        //Update the controller state
-        prevState = state;
-        state = GamePad.GetState(playerIndex);
-
-        Break(0);
-
-        if (Input.GetKey(KeyCode.A))
-        {
-            Steer(-1);
-        }
-        else if (Input.GetKey(KeyCode.D))
-        {
-            Steer(1);
-        }
-        else
-        {
-            Steer(0);
-        }
-
-        if (Input.GetKey(KeyCode.S))
-        {
-            if (CurrentSpeed < 5)
-            {
-                Accelerate(-1);
-            }
-            else
-            {
-                Break(1);
-            }
-        }
-
-        else if (Input.GetKey(KeyCode.W))
-        {
-            Accelerate(1);
-        }
-        else
-        {
-            Accelerate(0);
-        }
-
-        if (Input.GetKey(KeyCode.LeftShift))
-        {
-            isBoosting = true;
-        }
-        else
-        {
-            isBoosting = false;
-        }
-
-        if (Input.GetKeyDown(KeyCode.R))
-        {
-            ResetVehicle();
-        }
-
-        if (Input.GetKeyDown(KeyCode.H))
-        {
-            Horn();
-        }
-    }
+	}
 
     private void FixedUpdate()
     {
@@ -337,17 +268,17 @@ public class Vehicle : MonoBehaviour
     }
 
     /// <summary>
-    /// The vehicle will accelerate.
+    /// The vehicle will accelerate forward/reverse.
     /// </summary>
     /// <param name="direction">Positive = forwards. Negative = reverse.</param>
-    /// <param name="amount">Normalized between 0 and 1. 1 = max acceleration.</param>
+    /// <param name="amount">Normalized between 0 and 1. 1 = maximum.</param>
     public void Accelerate(float direction, float amount = 1)
     {
         if (direction != 0)
         {
             direction = Mathf.Sign(direction);
         }
-        amount = Mathf.Clamp01(amount);
+        amount = Mathf.Clamp01(Mathf.Abs(amount));
         //Debug.Log("Acceleration: " + direction + " " + amount);
 
         if (Drive == DriveType.AWD || Drive == DriveType.RWD)
@@ -377,10 +308,10 @@ public class Vehicle : MonoBehaviour
     /// <summary>
     /// Initiates the brakes of the vehicle.
     /// </summary>
-    /// <param name="amount">Normalized between 0 and 1. 1 = max breaking.</param>
+    /// <param name="amount">Normalized between 0 and 1. 1 = maximum.</param>
     public void Break(float amount = 1)
     {
-        amount = Mathf.Clamp01(amount);
+        amount = Mathf.Clamp01(Mathf.Abs(amount));
 
         if (m_wFR)
         {
@@ -411,19 +342,17 @@ public class Vehicle : MonoBehaviour
         {
             direction = Mathf.Sign(direction);
         }
-        amount = Mathf.Clamp01(amount);
-        Debug.Log("Steer: " + direction + " " + amount);
+        amount = Mathf.Clamp01(Mathf.Abs(amount));
+        //Debug.Log("Steer: " + direction + " " + amount);
 
         if (m_wFR)
         {
-            m_wFR.steerAngle = Mathf.MoveTowards(m_wFR.steerAngle, maxSteeringAngle * direction, steeringResponse * Time.deltaTime);
+            m_wFR.steerAngle = Mathf.MoveTowards(m_wFR.steerAngle, maxSteeringAngle * direction * amount, steeringResponse * Time.deltaTime);
         }
         if (m_wFL)
         {
-            m_wFL.steerAngle = Mathf.MoveTowards(m_wFL.steerAngle, maxSteeringAngle * direction, steeringResponse * Time.deltaTime);
+            m_wFL.steerAngle = Mathf.MoveTowards(m_wFL.steerAngle, maxSteeringAngle * direction * amount, steeringResponse * Time.deltaTime);
         }
-
-
     }
 
     public void ResetVehicle()

@@ -24,16 +24,96 @@ public class PlayerInput : MonoBehaviour
 
     void Update()
     {
-        if(!isKeyboardControlled)
+        if (!isKeyboardControlled)
         {
 
             prevState = state;
             state = GamePad.GetState(playerIndex);
 
-            vehicle.Steer(state.ThumbSticks.Right.X);
-            //vehicle.Break (state.ThumbSticks.Right.Y);
-            vehicle.Accelerate(state.Triggers.Right);
-            vehicle.isBoosting = (int)state.Buttons.RightShoulder == 0;
+            vehicle.Steer(state.ThumbSticks.Left.X, state.ThumbSticks.Left.X);
+            vehicle.Break(state.Triggers.Left);
+
+            if (state.Triggers.Right > 0)
+            {
+                vehicle.Accelerate(state.Triggers.Right, state.Triggers.Right);
+            }
+            else if (state.Buttons.LeftShoulder == 0)
+            {
+                vehicle.Accelerate(-1);
+            }
+            else
+            {
+                vehicle.Accelerate(0);
+            }
+
+            vehicle.isBoosting = state.Buttons.RightShoulder == 0;
+
+            if (state.Buttons.B == 0)
+            {
+                vehicle.ResetVehicle();
+            }
+
+            if (state.Buttons.A == 0)
+            {
+                vehicle.Horn();
+            }
+        }
+        else
+        {
+            vehicle.Break(0);
+
+            if (Input.GetKey(KeyCode.A))
+            {
+                vehicle.Steer(-1);
+            }
+            else if (Input.GetKey(KeyCode.D))
+            {
+                vehicle.Steer(1);
+            }
+            else
+            {
+                vehicle.Steer(0);
+            }
+
+            if (Input.GetKey(KeyCode.S))
+            {
+                if (vehicle.CurrentSpeed < 0.1f)
+                {
+                    vehicle.Accelerate(-1);
+                }
+                else
+                {
+                    vehicle.Break(1);
+                }
+            }
+
+            else if (Input.GetKey(KeyCode.W))
+            {
+                vehicle.Accelerate(1);
+            }
+            else
+            {
+                vehicle.Accelerate(0);
+            }
+
+            if (Input.GetKey(KeyCode.LeftShift))
+            {
+                vehicle.isBoosting = true;
+            }
+            else
+            {
+                vehicle.isBoosting = false;
+            }
+
+            if (Input.GetKeyDown(KeyCode.R))
+            {
+                vehicle.ResetVehicle();
+            }
+
+            if (Input.GetKeyDown(KeyCode.H))
+            {
+                vehicle.Horn();
+            }
         }
     }
 
