@@ -125,5 +125,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 0}
   parent: {fileID: 0}
-  yOffset: 0.2
-  forwardOffset: 2
+  yOffset: 1.5
+  forwardOffset: 0
