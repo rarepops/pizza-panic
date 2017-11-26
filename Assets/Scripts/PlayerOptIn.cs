@@ -6,10 +6,16 @@ using XInputDotNetPure; // Required in C#
 public class PlayerOptIn : MonoBehaviour {
 
 	public GameObject carPrefab;
-	//[HideInInspector]
+	[HideInInspector]
 	public bool[] playerConnectionState = { false, false, false, false };
 	public GameObject[] CarModels = new GameObject[4];
 	private GamePadState[] gamePadStates = new GamePadState[4];
+
+	public GameObject playerPrefab;
+	public GameObject cameraPrefab;
+	public GameObject arrowPrefab;
+	private int amountOfPlayers;
+	private bool gameStarted = false;
 
 	void Start(){
 		for(int i = 0; i < 4; i++){
@@ -33,5 +39,63 @@ public class PlayerOptIn : MonoBehaviour {
 				}
 			}
 		}
+
+		if(gamePadStates[0].Buttons.Start == ButtonState.Pressed){
+			StartPlayerInstantiate ();
+
+		}
+	}
+
+	public int GetAmountOfPlayers(){
+		int value = 0;
+		for(int i = 0; i < 4 ; i++){
+			if (playerConnectionState [i] == true){
+				value++;	
+			}
+		}
+		return value;
+	}
+
+	public void StartPlayerInstantiate(){
+
+		if (gameStarted)
+			return;
+
+		gameStarted = true;
+
+		City city = FindObjectOfType<City>();
+		CameraSplitter camSplit = GetComponent<CameraSplitter>();
+
+		List<Camera> cams = new List<Camera>();
+
+		int amount = 0;
+
+		for(int i = 0; i < GetAmountOfPlayers (); i++){
+			Debug.Log("Got there");
+
+			GamePadState state = GamePad.GetState((PlayerIndex)i);
+
+			if(state.IsConnected || i==0)
+			{
+				GameObject obj = Instantiate(playerPrefab, city.spawnPositions[i], Quaternion.identity);
+				obj.GetComponent<PlayerInput>().playerIndex = (PlayerIndex)i;
+				city.players.Add(obj.transform);
+
+				GameObject arw = Instantiate(arrowPrefab, city.spawnPositions[i], Quaternion.identity);
+				arw.GetComponent<PointAt>().parent = obj.transform;
+				obj.GetComponent<Objective>().arrow = arw.GetComponent<PointAt>();
+				arw.GetComponent<PointAt>().objective = obj.GetComponent<Objective>();
+
+				GameObject cam = Instantiate(cameraPrefab, city.spawnPositions[i] + (Vector3.back * 2), Quaternion.identity);
+				cams.Add(cam.GetComponent<Camera>());
+				RPGCamera rpg = cam.GetComponent<RPGCamera>();
+				rpg.Target = obj.transform;
+
+				amount++;
+			}
+		}
+
+		camSplit.cameras = cams.ToArray();
+		camSplit.ConfigureCameras(amount);
 	}
 }
