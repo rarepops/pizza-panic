@@ -164,6 +164,7 @@ GameObject:
   - component: {fileID: 4525857535161584}
   - component: {fileID: 54632473138612468}
   - component: {fileID: 114476751913316096}
+  - component: {fileID: 114312554743240468}
   m_Layer: 0
   m_Name: Taxi
   m_TagString: Untagged
@@ -944,6 +945,19 @@ TrailRenderer:
     generateLightingData: 0
   m_MinVertexDistance: 0.1
   m_Autodestruct: 0
+--- !u!114 &114312554743240468
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1778001392398604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2265f4cdd692e4d8ceccbf309949e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vehicle: {fileID: 114476751913316096}
+  playerIndex: 0
 --- !u!114 &114476751913316096
 MonoBehaviour:
   m_ObjectHideFlags: 1
