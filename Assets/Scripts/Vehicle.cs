@@ -9,11 +9,13 @@ using XInputDotNetPure; // Required in C#
 
 public class Vehicle : MonoBehaviour
 {
+    public PlayerIndex playerIndex;
+
     [Tooltip("In kmph.")]
     public float maxSpeed = 160;
     public float maxTorque = 100;
     public float maxBoostTime = 5f;
-    [Range(0.1f, 2f)]
+    [Range(0.1f, 5f)]
     [Tooltip("The percentage of torque that is added when boosting.")]
     public float boostTorquePercentage = 0.2f;
     [Tooltip("The time it takes for boost to start regenerating.")]
@@ -28,6 +30,8 @@ public class Vehicle : MonoBehaviour
     public float torqueSplitRatio = 1f;
 
     public bool isBoosting;
+
+
 
     public enum DriveType
     {
@@ -111,9 +115,9 @@ public class Vehicle : MonoBehaviour
     {
         get
         {
-            if (rb)
+            if (m_rb)
             {
-                return rb.velocity.magnitude * 3.6f;
+                return m_rb.velocity.magnitude * 3.6f;
             }
             return 0;
         }
@@ -143,20 +147,27 @@ public class Vehicle : MonoBehaviour
     //XInputVaribles,
     private GamePadState state;
     private GamePadState prevState;
-    private PlayerIndex playerIndex = PlayerIndex.One;
 
     [Space(10)]
     [Header("Monitoring - do not modify below this")]
     [SerializeField]
     private float m_currentBoostTime;
     [SerializeField]
+    private float m_vehicleResetTimeout;
     private float m_currentBoostRegenTimeout;
 
-    private Rigidbody rb;
+    [SerializeField]
+    private List<AudioClip> m_horns = new List<AudioClip>();
+    private AudioSource m_hornSource;
+    private AudioSource m_engineSource;
+    private Rigidbody m_rb;
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody>();
+        m_rb = GetComponent<Rigidbody>();
+
+        m_engineSource = GetComponent<AudioSource>();
+        m_horns = new List<AudioClip>(Resources.LoadAll<AudioClip>("Sounds/Horns"));
 
         foreach (Transform comp in transform)
         {
@@ -201,6 +212,10 @@ public class Vehicle : MonoBehaviour
                     // TODO: Add support for wheel models.
                 }
             }
+            else if (comp.name.ToLower().Contains("horn"))
+            {
+                m_hornSource = comp.GetComponent<AudioSource>();
+            }
         }
     }
 
@@ -214,6 +229,8 @@ public class Vehicle : MonoBehaviour
 
     private void Update()
     {
+        EngineSound();
+
         if (!isBoosting)
         {
             // If is not boosting, will try to regenerate if the timeout has elapsed.
@@ -233,80 +250,92 @@ public class Vehicle : MonoBehaviour
         }
         m_currentBoostTime = Mathf.Clamp(m_currentBoostTime, 0, maxBoostTime);
 
+        if(m_vehicleResetTimeout>0)
+        {
+            m_vehicleResetTimeout -= Time.deltaTime;
+        }
+        Debug.Log(m_vehicleResetTimeout);
         //Update the controller state
         prevState = state;
         state = GamePad.GetState(playerIndex);
 
-        Debug.Log(CurrentSpeed, gameObject);
+        Steer(state.ThumbSticks.Right.X);
+        if (state.ThumbSticks.Right.Y > 0)
+        {
+            Accelerate(state.ThumbSticks.Right.Y);
+        }
+        else
+        {
+            Break(state.ThumbSticks.Right.Y);
+        }
 
+        Break(0);
 
-        //Steer(state.ThumbSticks.Right.X);
-        //if (state.ThumbSticks.Right.Y > 0)
-        //{
-        //    Accelerate(state.ThumbSticks.Right.Y);
-        //}
-        //else
-        //{
-        //    Break(state.ThumbSticks.Right.Y);
-        //}
+        if (Input.GetKey(KeyCode.A))
+        {
+            Steer(-1);
+        }
+        else if (Input.GetKey(KeyCode.D))
+        {
+            Steer(1);
+        }
+        else
+        {
+            Steer(0);
+        }
 
-//        Break(0);
-//
-//        if (Input.GetKey(KeyCode.A))
-//        {
-//            Steer(-1);
-//        }
-//        else if (Input.GetKey(KeyCode.D))
-//        {
-//            Steer(1);
-//        }
-//        else
-//        {
-//            Steer(0);
-//        }
-//
-//        if (Input.GetKey(KeyCode.S))
-//        {
-//            if (CurrentSpeed < 5)
-//            {
-//                Accelerate(-1);
-//            }
-//            else
-//            {
-//                Break(1);
-//            }
-//        }
-//
-//        else if (Input.GetKey(KeyCode.W))
-//        {
-//            Accelerate(1);
-//        }
-//        else
-//        {
-//            Accelerate(0);
-//        }
-//
-//        if (Input.GetKey(KeyCode.LeftShift))
-//        {
-//            isBoosting = true;
-//        }
-//        else
-//        {
-//            isBoosting = false;
-//        }
+        if (Input.GetKey(KeyCode.S))
+        {
+            if (CurrentSpeed < 5)
+            {
+                Accelerate(-1);
+            }
+            else
+            {
+                Break(1);
+            }
+        }
+
+        else if (Input.GetKey(KeyCode.W))
+        {
+            Accelerate(1);
+        }
+        else
+        {
+            Accelerate(0);
+        }
+
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            isBoosting = true;
+        }
+        else
+        {
+            isBoosting = false;
+        }
+
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            ResetVehicle();
+        }
+
+        if(Input.GetKeyDown(KeyCode.H))
+        {
+            Horn();
+        }
     }
 
     private void FixedUpdate()
     {
-        rb.AddForce(-rb.transform.up * CalculatedDownforce, ForceMode.Force);
+        m_rb.AddForce(-m_rb.transform.up * CalculatedDownforce, ForceMode.Force);
     }
 
     private void OnDrawGizmos()
     {
-        if (rb)
+        if (m_rb)
         {
             Gizmos.color = Color.red;
-            Gizmos.DrawLine(rb.transform.position, rb.transform.position + rb.transform.up * CalculatedDownforce);
+            Gizmos.DrawLine(m_rb.transform.position, m_rb.transform.position + m_rb.transform.up * CalculatedDownforce);
         }
     }
 
@@ -322,7 +351,7 @@ public class Vehicle : MonoBehaviour
             direction = Mathf.Sign(direction);
         }
         amount = Mathf.Clamp01(amount);
-        Debug.Log("Acceleration: " + direction + " " + amount);
+        //Debug.Log("Acceleration: " + direction + " " + amount);
 
         if (Drive == DriveType.AWD || Drive == DriveType.RWD)
         {
@@ -381,13 +410,12 @@ public class Vehicle : MonoBehaviour
     /// <param name="amount">Normalized between 0 and 1. 1 = max steering.</param>
     public void Steer(float direction, float amount = 1)
     {
-        if(direction!=0)
+        if (direction != 0)
         {
             direction = Mathf.Sign(direction);
         }
         amount = Mathf.Clamp01(amount);
-
-        Debug.Log("Steer: " + direction + " " + amount);
+        //Debug.Log("Steer: " + direction + " " + amount);
 
         if (m_wFR)
         {
@@ -397,5 +425,37 @@ public class Vehicle : MonoBehaviour
         {
             m_wFL.steerAngle = Mathf.MoveTowards(m_wFL.steerAngle, maxSteeringAngle * direction, steeringResponse * Time.deltaTime);
         }
+
+
+    }
+
+    public void ResetVehicle()
+    {
+        if (m_vehicleResetTimeout <= 0)
+        {
+            m_rb.Sleep();
+            m_rb.velocity = Vector3.zero;
+
+            transform.position += new Vector3(0, 2 * transform.localScale.x, 0);
+            transform.eulerAngles = new Vector3(0, transform.eulerAngles.y, 0);
+
+            m_vehicleResetTimeout = 4;
+        }
+    }
+
+    public void Horn()
+    {
+        if(!m_hornSource.isPlaying)
+        {
+            m_hornSource.clip = m_horns[Random.Range(0, m_horns.Count - 1)];
+            m_hornSource.pitch = 1 + Random.Range(-0.075f, 0.075f);
+            m_hornSource.Play();
+        }
+    }
+
+    public void EngineSound()
+    {
+        m_engineSource.pitch = 0.5f + SpeedPercentage / 2f;
+        m_engineSource.volume = 0.1f + SpeedPercentage ;
     }
 }

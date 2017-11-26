@@ -16,11 +16,11 @@ public class PointAt : MonoBehaviour {
 
 	private void Update() {
 		if(target != null){
+			_transform.position = parent.position;
 			_transform.LookAt(target);
 			Vector3 angles = transform.eulerAngles;
-			transform.eulerAngles = new Vector3(0, angles.y, 0);
-
-			_transform.position =  parent.position + Vector3.up * yOffset + _transform.forward  * forwardOffset;
+			_transform.eulerAngles = new Vector3(0, angles.y, 0);
+			_transform.position += Vector3.up * yOffset + _transform.forward  * forwardOffset;
 		}
 	}
 
