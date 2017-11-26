@@ -116,12 +116,4 @@ public class PlayerInput : MonoBehaviour
             }
         }
     }
-
-    void OnGUI()
-    {
-        GUI.color = Color.red;
-        string text = string.Format("Controller {0}\n", playerIndex);
-        text += string.Format("Sticks \t Left \t {0}  {1} \n \t Right \t {2}  {3}\n", state.ThumbSticks.Left.X, state.ThumbSticks.Left.Y, state.ThumbSticks.Right.X, state.ThumbSticks.Right.Y);
-        GUI.Label(new Rect(0, 0, Screen.width, Screen.height), text);
-    }
 }
