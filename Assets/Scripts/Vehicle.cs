@@ -149,7 +149,7 @@ public class Vehicle : MonoBehaviour
     [SerializeField]
     private float m_currentBoostTime;
     [SerializeField]
-    private float m_vehicleResetTimeout;
+    private float m_vehicleResetTimeout=4;
     private float m_currentBoostRegenTimeout;
 
     [SerializeField]
@@ -225,13 +225,7 @@ public class Vehicle : MonoBehaviour
 
     private void Update()
     {
-		if(m_vehicleResetTimeout > 0) {
-			m_vehicleResetTimeout -= Time.deltaTime;
-		}
-
-		//		Debug.LogWarning(m_vehicleResetTimeout);
-
-		EngineSound();
+        EngineSound();
 
         if (!isBoosting)
         {
@@ -251,7 +245,12 @@ public class Vehicle : MonoBehaviour
             m_currentBoostTime -= Time.deltaTime;
         }
         m_currentBoostTime = Mathf.Clamp(m_currentBoostTime, 0, maxBoostTime);
-	}
+
+        if (m_vehicleResetTimeout > 0)
+        {
+            m_vehicleResetTimeout -= Time.deltaTime;
+        }
+    }
 
     private void FixedUpdate()
     {
