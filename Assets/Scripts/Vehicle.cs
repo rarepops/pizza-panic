@@ -96,6 +96,14 @@ public class Vehicle : MonoBehaviour
         }
     }
 
+    public float SpeedPercentage
+    {
+        get
+        {
+            return CurrentSpeed / maxSpeed;
+        }
+    }
+
     /// <summary>
     /// Returns the current speed in kmph.
     /// </summary>
@@ -190,7 +198,7 @@ public class Vehicle : MonoBehaviour
             {
                 foreach (Transform axle in comp)
                 {
-
+                    // TODO: Add support for wheel models.
                 }
             }
         }
@@ -225,14 +233,11 @@ public class Vehicle : MonoBehaviour
         }
         m_currentBoostTime = Mathf.Clamp(m_currentBoostTime, 0, maxBoostTime);
 
-        if (rb)
-        {
-
-        }
-
         //Update the controller state
         prevState = state;
         state = GamePad.GetState(playerIndex);
+
+        Debug.Log(CurrentSpeed, gameObject);
 
 
         //Steer(state.ThumbSticks.Right.X);
@@ -260,7 +265,15 @@ public class Vehicle : MonoBehaviour
 
         if (Input.GetKey(KeyCode.S))
         {
-            Break(1);
+            if (CurrentSpeed < 5)
+            {
+                Debug.Log("REVERSE");
+                Accelerate(-1);
+            }
+            else
+            {
+                Break(1);
+            }
         }
         else
         {
@@ -303,29 +316,30 @@ public class Vehicle : MonoBehaviour
     /// <summary>
     /// The vehicle will accelerate.
     /// </summary>
+    /// <param name="direction">Positive = forwards. Negative = reverse.</param>
     /// <param name="amount">Normalized between 0 and 1. 1 = max acceleration.</param>
-    public void Accelerate(float amount = 1)
+    public void Accelerate(float direction, float amount = 1)
     {
         if (Drive == DriveType.AWD || Drive == DriveType.RWD)
         {
             if (m_wRR)
             {
-                m_wRR.GetComponent<WheelCollider>().motorTorque = maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * RearSplitRatio * amount;
+                m_wRR.GetComponent<WheelCollider>().motorTorque = Mathf.Sign(direction) * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * RearSplitRatio * amount;
             }
             if (m_wRL)
             {
-                m_wRL.GetComponent<WheelCollider>().motorTorque = maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * RearSplitRatio * amount;
+                m_wRL.GetComponent<WheelCollider>().motorTorque = Mathf.Sign(direction) * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * RearSplitRatio * amount;
             }
         }
         if (Drive == DriveType.AWD || Drive == DriveType.FWD)
         {
             if (m_wFR)
             {
-                m_wFR.GetComponent<WheelCollider>().motorTorque = maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * ForwardSplitRatio * amount;
+                m_wFR.GetComponent<WheelCollider>().motorTorque = Mathf.Sign(direction) * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * ForwardSplitRatio * amount;
             }
             if (m_wFL)
             {
-                m_wFL.GetComponent<WheelCollider>().motorTorque = maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * ForwardSplitRatio * amount;
+                m_wFL.GetComponent<WheelCollider>().motorTorque = Mathf.Sign(direction) * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * ForwardSplitRatio * amount;
             }
         }
     }
@@ -363,11 +377,11 @@ public class Vehicle : MonoBehaviour
     {
         if (m_wFR)
         {
-            m_wFR.steerAngle = Mathf.MoveTowards(m_wFR.steerAngle, maxSteeringAngle * direction, steeringResponse * Time.deltaTime);
+            m_wFR.steerAngle = Mathf.MoveTowards(m_wFR.steerAngle, maxSteeringAngle * Mathf.Sign(direction), steeringResponse * Time.deltaTime);
         }
         if (m_wFL)
         {
-            m_wFL.steerAngle = Mathf.MoveTowards(m_wFL.steerAngle, maxSteeringAngle * direction, steeringResponse * Time.deltaTime);
+            m_wFL.steerAngle = Mathf.MoveTowards(m_wFL.steerAngle, maxSteeringAngle * Mathf.Sign(direction), steeringResponse * Time.deltaTime);
         }
     }
 }
