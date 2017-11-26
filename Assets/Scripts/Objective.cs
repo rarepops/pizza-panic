@@ -11,10 +11,12 @@ public class Objective : MonoBehaviour {
     public Transform pickupSpot;
 
     public ObjectiveState state;
-    public ResourceType objective = ResourceType.None;
+    public ResourceType objectiveType = ResourceType.None;
+    public Transform[] resourceLocations;
+    public Transform objectivePosition;
 
     private City city;
-    public GameObject objectiveHouse;
+    public GameObject house;
     public PointAt arrow;
 
 	// Use this for initialization
@@ -25,6 +27,33 @@ public class Objective : MonoBehaviour {
 
         StartCoroutine(SearchForNewObjective());
     }
+    private Transform FindNearestResourceOfObjectiveType()
+    {
+        List<Transform> trans = new List<Transform>();
+        for(int i = 0; i < resourceHandler.resourcePool.Count - 1;i++)
+        {
+            trans.Add(resourceHandler.resourcePool[i].transform);
+        }
+        resourceLocations = trans.ToArray();
+
+        if (resourceLocations.Length <= 0)
+            return null;
+
+        Transform t = resourceLocations[0];
+        float dist = Vector3.Distance(resourceLocations[0].position, transform.position);
+
+        for(int i = 1; i < resourceLocations.Length;i++)
+        {
+            float newDist = Vector3.Distance(resourceLocations[i].position, transform.position);
+            if (newDist < dist)
+            {
+                dist = newDist;
+                t = resourceLocations[i];
+            }
+        }
+
+        return t;
+    }
 
     void FixedUpdate()
     {
@@ -32,13 +61,20 @@ public class Objective : MonoBehaviour {
         {
             case ObjectiveState.Searching:
                 {
-                    if (pickupSpot.childCount > 0 && pickupSpot.GetChild(0).GetComponent<Resource>().type == objective)
+                    objectivePosition = FindNearestResourceOfObjectiveType();
+
+                    if (pickupSpot.childCount > 0 && pickupSpot.GetChild(0).GetComponent<Resource>().type == objectiveType) { 
                         state = ObjectiveState.Delivering;
+                        objectivePosition = house.transform;
+                    }
                 }
             break;
             case ObjectiveState.Delivering:
                 {
-
+                    if(pickupSpot.childCount <= 0)
+                    {
+                        state = ObjectiveState.Searching;
+                    }
                 }
             break;
         }
@@ -55,25 +91,24 @@ public class Objective : MonoBehaviour {
 
     IEnumerator SearchForNewObjective()
     {
-        objective = ResourceType.None;
+        objectiveType = ResourceType.None;
         yield return null;
 
-        while(objective == ResourceType.None)
+        while(objectiveType == ResourceType.None)
         {   
-            objective = resourceHandler.RandomResourceTypeInPool();
-            objectiveHouse = city.GetRandomHouse();
-            arrow.target = objectiveHouse.transform;
+            objectiveType = resourceHandler.RandomResourceTypeInPool();
 
             yield return null;
         }
-        
+
+        house = city.GetRandomHouse();
     }
 
     public bool HasPickedUpObjective()
     {
         if (state.Equals(ObjectiveState.Searching)) return false;
 
-        if (pickupSpot.childCount > 0 && objective == pickupSpot.GetChild(0).GetComponent<Resource>().type) return true;
+        if (pickupSpot.childCount > 0 && objectiveType == pickupSpot.GetChild(0).GetComponent<Resource>().type) return true;
 
         return false;
     }
