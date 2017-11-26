@@ -39,11 +39,13 @@ public class Objective : MonoBehaviour {
         if (resourceLocations.Length <= 0)
             return null;
 
-        Transform t = resourceLocations[0];
-        float dist = Vector3.Distance(resourceLocations[0].position, transform.position);
+        Transform t = transform;
+        float dist = 100000;
 
         for(int i = 1; i < resourceLocations.Length;i++)
         {
+            if (resourceLocations[i].GetComponent<Resource>().type != objectiveType) continue;
+
             float newDist = Vector3.Distance(resourceLocations[i].position, transform.position);
             if (newDist < dist)
             {
@@ -71,7 +73,7 @@ public class Objective : MonoBehaviour {
             break;
             case ObjectiveState.Delivering:
                 {
-                    if(pickupSpot.childCount <= 0)
+                    if (pickupSpot.childCount <= 0 || objectiveType != pickupSpot.GetChild(0).GetComponent<Resource>().type)
                     {
                         state = ObjectiveState.Searching;
                     }
