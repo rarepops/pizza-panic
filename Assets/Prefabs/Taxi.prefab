@@ -916,7 +916,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vehicle: {fileID: 114476751913316096}
   playerIndex: 0
-  isKeyboardControlled: 1
+  isKeyboardControlled: 0
 --- !u!114 &114476751913316096
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -969,8 +969,10 @@ MonoBehaviour:
   resourceHandler: {fileID: 0}
   pickupSpot: {fileID: 4589754897406834}
   state: 0
-  objective: 4
-  objectiveHouse: {fileID: 0}
+  objectiveType: 4
+  resourceLocations: []
+  objectivePosition: {fileID: 0}
+  house: {fileID: 0}
   arrow: {fileID: 0}
 --- !u!114 &114815325496164270
 MonoBehaviour:

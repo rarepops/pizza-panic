@@ -29,6 +29,13 @@ public class Objective : MonoBehaviour {
     }
     private Transform FindNearestResourceOfObjectiveType()
     {
+        List<Transform> trans = new List<Transform>();
+        for(int i = 0; i < resourceHandler.resourcePool.Count - 1;i++)
+        {
+            trans.Add(resourceHandler.resourcePool[i].transform);
+        }
+        resourceLocations = trans.ToArray();
+
         if (resourceLocations.Length <= 0)
             return null;
 
