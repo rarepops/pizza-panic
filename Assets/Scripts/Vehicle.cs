@@ -389,8 +389,9 @@ public class Vehicle : MonoBehaviour
         amount = Mathf.Clamp01(Mathf.Abs(amount));
         //Debug.Log("Steer: " + direction + " " + amount);
 
-        float calculatedVolume = Mathf.Abs(direction) * amount * SpeedPercentage / 2;
-        m_tireScreechingSource.volume = Mathf.Abs(CurrentSpeed) > 10 ? calculatedVolume : 0;
+        
+        float calculatedVolume = (Mathf.Abs(direction) * amount * SpeedPercentage / 2) / 3;
+        m_tireScreechingSource.volume = transform.InverseTransformDirection(m_rb.velocity).x > 0.8f ? calculatedVolume : 0;
 
         if (m_wFR)
         {
@@ -429,6 +430,6 @@ public class Vehicle : MonoBehaviour
     public void EngineSound()
     {
         m_engineSource.pitch = 0.5f + Mathf.Abs(SpeedPercentage) / 2f;
-        m_engineSource.volume = 0.1f + Mathf.Abs(SpeedPercentage);
+        m_engineSource.volume = 0.1f + (Mathf.Abs(SpeedPercentage) * 5f);
     }
 }
