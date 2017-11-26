@@ -320,26 +320,31 @@ public class Vehicle : MonoBehaviour
     /// <param name="amount">Normalized between 0 and 1. 1 = max acceleration.</param>
     public void Accelerate(float direction, float amount = 1)
     {
+        if (direction != 0)
+        {
+            direction = Mathf.Sign(direction);
+        }
+
         if (Drive == DriveType.AWD || Drive == DriveType.RWD)
         {
             if (m_wRR)
             {
-                m_wRR.GetComponent<WheelCollider>().motorTorque = Mathf.Sign(direction) * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * RearSplitRatio * amount;
+                m_wRR.GetComponent<WheelCollider>().motorTorque = direction * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * RearSplitRatio * amount;
             }
             if (m_wRL)
             {
-                m_wRL.GetComponent<WheelCollider>().motorTorque = Mathf.Sign(direction) * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * RearSplitRatio * amount;
+                m_wRL.GetComponent<WheelCollider>().motorTorque = direction * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * RearSplitRatio * amount;
             }
         }
         if (Drive == DriveType.AWD || Drive == DriveType.FWD)
         {
             if (m_wFR)
             {
-                m_wFR.GetComponent<WheelCollider>().motorTorque = Mathf.Sign(direction) * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * ForwardSplitRatio * amount;
+                m_wFR.GetComponent<WheelCollider>().motorTorque = direction * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * ForwardSplitRatio * amount;
             }
             if (m_wFL)
             {
-                m_wFL.GetComponent<WheelCollider>().motorTorque = Mathf.Sign(direction) * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * ForwardSplitRatio * amount;
+                m_wFL.GetComponent<WheelCollider>().motorTorque = direction * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * ForwardSplitRatio * amount;
             }
         }
     }
@@ -375,13 +380,18 @@ public class Vehicle : MonoBehaviour
     /// <param name="amount">Normalized between 0 and 1. 1 = max steering.</param>
     public void Steer(float direction, float amount = 1)
     {
+        if(direction!=0)
+        {
+            direction = Mathf.Sign(direction);
+        }
+
         if (m_wFR)
         {
-            m_wFR.steerAngle = Mathf.MoveTowards(m_wFR.steerAngle, maxSteeringAngle * Mathf.Sign(direction), steeringResponse * Time.deltaTime);
+            m_wFR.steerAngle = Mathf.MoveTowards(m_wFR.steerAngle, maxSteeringAngle * direction, steeringResponse * Time.deltaTime);
         }
         if (m_wFL)
         {
-            m_wFL.steerAngle = Mathf.MoveTowards(m_wFL.steerAngle, maxSteeringAngle * Mathf.Sign(direction), steeringResponse * Time.deltaTime);
+            m_wFL.steerAngle = Mathf.MoveTowards(m_wFL.steerAngle, maxSteeringAngle * direction, steeringResponse * Time.deltaTime);
         }
     }
 }
