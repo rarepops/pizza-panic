@@ -2,19 +2,33 @@
 using UnityEngine;
 
 public class PointAt : MonoBehaviour {
+
 	public Transform target;
 	public Transform parent;
 	public float yOffset;
 	public float forwardOffset;
 	private Transform _transform;
+    public Objective objective;
+
+    private MeshRenderer rend;
 
 
 	private void Start() {
 		_transform = transform;
+        rend = GetComponent<MeshRenderer>();
 	}
 
 
 	private void Update() {
+        if (!objective.house) { 
+            rend.enabled = false;
+            return;
+        }
+        if (!rend.enabled)
+            rend.enabled = true;
+
+        target = objective.objectivePosition;
+
 		if(target != null){
 			_transform.position = parent.position;
 			_transform.LookAt(target);

@@ -21,7 +21,7 @@ public class Deliver : MonoBehaviour {
         if (pickupSpot.childCount == 0) return;
         if (!objective.HasPickedUpObjective()) return;
 
-        if (objective.HasPickedUpObjective() && other.CompareTag("DeliverZone") && objective.objectiveHouse == other.gameObject){ 
+        if (objective.HasPickedUpObjective() && other.CompareTag("DeliverZone") && objective.house == other.gameObject){ 
             objective.Deliver();
         }
     }

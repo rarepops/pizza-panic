@@ -30,6 +30,7 @@ public class PlayerInstantiater : MonoBehaviour {
                 GameObject arw = Instantiate(arrowPrefab, city.spawnPositions[i], Quaternion.identity);
                 arw.GetComponent<PointAt>().parent = obj.transform;
                 obj.GetComponent<Objective>().arrow = arw.GetComponent<PointAt>();
+                arw.GetComponent<PointAt>().objective = obj.GetComponent<Objective>();
 
                 GameObject cam = Instantiate(cameraPrefab, city.spawnPositions[i] + (Vector3.back * 2), Quaternion.identity);
                 cams.Add(cam.GetComponent<Camera>());
