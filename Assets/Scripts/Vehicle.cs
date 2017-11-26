@@ -225,7 +225,13 @@ public class Vehicle : MonoBehaviour
 
     private void Update()
     {
-        EngineSound();
+		if(m_vehicleResetTimeout > 0) {
+			m_vehicleResetTimeout -= Time.deltaTime;
+		}
+
+		//		Debug.LogWarning(m_vehicleResetTimeout);
+
+		EngineSound();
 
         if (!isBoosting)
         {
@@ -245,13 +251,7 @@ public class Vehicle : MonoBehaviour
             m_currentBoostTime -= Time.deltaTime;
         }
         m_currentBoostTime = Mathf.Clamp(m_currentBoostTime, 0, maxBoostTime);
-
-        if (m_vehicleResetTimeout > 0)
-        {
-            m_vehicleResetTimeout -= Time.deltaTime;
-        }
-
-    }
+	}
 
     private void FixedUpdate()
     {
@@ -279,7 +279,7 @@ public class Vehicle : MonoBehaviour
             direction = Mathf.Sign(direction);
         }
         amount = Mathf.Clamp01(Mathf.Abs(amount));
-        Debug.Log("Acceleration: " + direction + " " + amount);
+        //Debug.Log("Acceleration: " + direction + " " + amount);
 
         if (Drive == DriveType.AWD || Drive == DriveType.RWD)
         {
