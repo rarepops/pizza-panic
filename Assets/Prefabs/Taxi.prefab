@@ -342,7 +342,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1778001392398604}
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 5.582727, y: 0.7006999, z: -0.01273948}
+  m_LocalPosition: {x: 13.115833, y: 0.65, z: 6.1666546}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 4435665757057714}
@@ -538,7 +538,7 @@ TrailRenderer:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1920862041450608}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -724,7 +724,7 @@ TrailRenderer:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1373950814921182}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -916,6 +916,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vehicle: {fileID: 114476751913316096}
   playerIndex: 0
+  isKeyboardControlled: 1
 --- !u!114 &114476751913316096
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -927,8 +928,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bc0ab620e97ae2499db51f56101cf5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerIndex: 0
   maxSpeed: 160
-  maxTorque: 1000
+  maxTorque: 150
   maxBoostTime: 5
   boostTorquePercentage: 2
   boostRegenTimeout: 2
@@ -939,7 +941,8 @@ MonoBehaviour:
   torqueSplitRatio: 0.6
   isBoosting: 0
   m_currentBoostTime: 0
-  m_currentBoostRegenTimeout: 0
+  m_vehicleResetTimeout: 0
+  m_horns: []
 --- !u!114 &114608367403843002
 MonoBehaviour:
   m_ObjectHideFlags: 1
