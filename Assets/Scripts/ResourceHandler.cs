@@ -50,6 +50,9 @@ public class ResourceHandler: MonoBehaviour {
         for (int i = 0; i < numOfRes; i++)
         {
             Vector3 randFactoryPosition = city.factoryPosition[UnityEngine.Random.Range(0, city.factoryPosition.Count)];
+            Vector3 rndCircle = UnityEngine.Random.onUnitSphere;
+            rndCircle.y = 0;
+            randFactoryPosition += rndCircle * 2;
             resourcePool.Add(Instantiate(resourcePrefab, randFactoryPosition, UnityEngine.Random.rotationUniform).GetComponent<Resource>());
             yield return new WaitForSeconds(1);
         }

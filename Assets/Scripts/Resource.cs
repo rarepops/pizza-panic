@@ -5,7 +5,7 @@ using UnityEngine;
 public class Resource : MonoBehaviour {
     public ResourceType type;
 
-    private static Color[] colors = { Color.red, Color.blue, Color.green, Color.yellow };
+    public static Color[] colors = { Color.red, Color.blue, Color.green, Color.yellow };
 
     void Start()
     {
@@ -22,7 +22,6 @@ public class Resource : MonoBehaviour {
 public enum ResourceType
 {
     Red,
-    Blue,
     Green,
     Yellow,
     None
