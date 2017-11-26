@@ -15,6 +15,7 @@ public class Objective : MonoBehaviour {
 
     private City city;
     public GameObject objectiveHouse;
+    public PointAt arrow;
 
 	// Use this for initialization
 	void Start ()
@@ -61,6 +62,7 @@ public class Objective : MonoBehaviour {
         {   
             objective = resourceHandler.RandomResourceTypeInPool();
             objectiveHouse = city.GetRandomHouse();
+            arrow.target = objectiveHouse.transform;
 
             yield return null;
         }
