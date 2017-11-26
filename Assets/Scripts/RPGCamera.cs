@@ -82,8 +82,8 @@ public class RPGCamera : MonoBehaviour {
 		currentMaxDistance = MaxDistance;
 
 		currentYaw = targetYaw = 0f;
-		currentPitch = targetPitch = Mathf.Lerp(MinPitch, MaxPitch, 0.6f);
-		currentDistance = targetDistance = realDistance = Mathf.Lerp(MinDistance, MaxDistance, 0.5f);
+		currentPitch = targetPitch = 55f;// Mathf.Lerp(MinPitch, MaxPitch, 0.6f);
+		currentDistance = targetDistance = realDistance = 8.0f;// Mathf.Lerp(MinDistance, MaxDistance, 0.5f);
 	}
 
 	void LateUpdate() {
@@ -193,8 +193,8 @@ public class RPGCamera : MonoBehaviour {
 		}
 
 		// Clear this flag
-		LockCameraBehindTarget = false;
-		RotateCameraBehindTarget = false;
+		LockCameraBehindTarget = true; // = false;
+		RotateCameraBehindTarget = true; // = false; 
 	}
 
 	bool AvoidCollision(Vector3 point, ref float closest) {

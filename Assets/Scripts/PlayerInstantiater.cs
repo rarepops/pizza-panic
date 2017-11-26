@@ -19,7 +19,7 @@ public class PlayerInstantiater : MonoBehaviour {
 		for(int i = 0; i < 4; i++){
 			GamePadState state = GamePad.GetState((PlayerIndex)i);
 
-			if(state.IsConnected)
+			if(state.IsConnected || i==0)
             {
                 GameObject obj = Instantiate(playerPrefab, city.spawnPositions[i], Quaternion.identity);
 				obj.GetComponent<PlayerInput>().playerIndex = (PlayerIndex)i;
@@ -27,6 +27,8 @@ public class PlayerInstantiater : MonoBehaviour {
 
                 GameObject cam = Instantiate(cameraPrefab, city.spawnPositions[i] + (Vector3.back * 2), Quaternion.identity);
                 cams.Add(cam.GetComponent<Camera>());
+				RPGCamera rpg = cam.GetComponent<RPGCamera>();
+				rpg.Target = obj.transform;
 
                 amount++;
 			}
