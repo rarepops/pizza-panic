@@ -458,6 +458,36 @@ Prefab:
       propertyPath: maxSpeed
       value: 80
       objectReference: {fileID: 0}
+    - target: {fileID: 114476751913316096, guid: 152dfdf0e796719479a2a41230463b70,
+        type: 2}
+      propertyPath: maxTorque
+      value: 350
+      objectReference: {fileID: 0}
+    - target: {fileID: 114476751913316096, guid: 152dfdf0e796719479a2a41230463b70,
+        type: 2}
+      propertyPath: boostTorquePercentage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 82875737257601486, guid: 152dfdf0e796719479a2a41230463b70,
+        type: 2}
+      propertyPath: Loop
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 82875737257601486, guid: 152dfdf0e796719479a2a41230463b70,
+        type: 2}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 114476751913316096, guid: 152dfdf0e796719479a2a41230463b70,
+        type: 2}
+      propertyPath: torqueSplitRatio
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 82548282911933702, guid: 152dfdf0e796719479a2a41230463b70,
+        type: 2}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: cfc71af47a2cb1f44a5d1e78977d12c7, type: 3}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 100100000, guid: 152dfdf0e796719479a2a41230463b70, type: 2}
   m_IsPrefabParent: 0

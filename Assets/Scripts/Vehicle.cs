@@ -123,7 +123,7 @@ public class Vehicle : MonoBehaviour
         {
             if (m_rb)
             {
-                return m_rb.velocity.z * 3.6f;
+                return transform.InverseTransformDirection(m_rb.velocity).z * 3.6f;
             }
             return 0;
         }
@@ -162,6 +162,8 @@ public class Vehicle : MonoBehaviour
     private List<AudioClip> m_horns = new List<AudioClip>();
     private AudioSource m_hornSource;
     private AudioSource m_engineSource;
+    private AudioSource m_tireScreechingSource;
+    private AudioSource m_boostSource;
     private Rigidbody m_rb;
 
     private void Awake()
@@ -224,6 +226,14 @@ public class Vehicle : MonoBehaviour
                     {
                         m_hornSource = sound.GetComponent<AudioSource>();
                     }
+                    else if (sound.name.ToLower().Contains("screech"))
+                    {
+                        m_tireScreechingSource = sound.GetComponent<AudioSource>();
+                    }
+                    else if (sound.name.ToLower().Contains("boost"))
+                    {
+                        m_boostSource = sound.GetComponent<AudioSource>();
+                    }
                 }
             }
         }
@@ -256,6 +266,8 @@ public class Vehicle : MonoBehaviour
         {
             m_vehicleResetTimeout -= Time.deltaTime;
         }
+
+        m_boostSource.volume = isBoosting ? 1 : 0;
     }
 
     private void FixedUpdate()
@@ -284,8 +296,9 @@ public class Vehicle : MonoBehaviour
             direction = Mathf.Sign(direction);
         }
         amount = Mathf.Clamp01(Mathf.Abs(amount));
-        Debug.Log("Acceleration: " + direction + " " + amount);
-        Debug.Log("Speed: " + CurrentSpeed);
+
+        //Debug.Log("Acceleration: " + direction + " " + amount);
+        //Debug.Log("Speed: " + CurrentSpeed);
 
         if ((direction > 0 && CurrentSpeed <= maxSpeed) || (direction < 0 && CurrentSpeed > -maxSpeed * 0.1f))
         {
@@ -342,6 +355,8 @@ public class Vehicle : MonoBehaviour
     {
         amount = Mathf.Clamp01(Mathf.Abs(amount));
 
+        m_tireScreechingSource.volume += SpeedPercentage * amount / 2;
+
         if (m_wFR)
         {
             m_wFR.brakeTorque = amount * maxBreakTorque;
@@ -373,6 +388,9 @@ public class Vehicle : MonoBehaviour
         }
         amount = Mathf.Clamp01(Mathf.Abs(amount));
         //Debug.Log("Steer: " + direction + " " + amount);
+
+        float calculatedVolume = Mathf.Abs(direction) * amount * SpeedPercentage / 2;
+        m_tireScreechingSource.volume = Mathf.Abs(CurrentSpeed) > 10 ? calculatedVolume : 0;
 
         if (m_wFR)
         {
