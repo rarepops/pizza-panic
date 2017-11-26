@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,7 +7,7 @@ public class City : MonoBehaviour {
     public List<Vector3> factoryPosition;
     public List<Vector3> spawnPositions;
     public List<GameObject> houses;
-    public List<Vector3> players;
+    public List<Transform> players;
 
 	// Use this for initialization
 	void Start ()
@@ -23,12 +24,17 @@ public class City : MonoBehaviour {
         return houses[UnityEngine.Random.Range(0, houses.Count - 1)];
     }
 
+    public Vector3 GetRandomSpawnPosition()
+    {
+        return spawnPositions[UnityEngine.Random.Range(0, spawnPositions.Count - 1)];
+    }
+
     public void ResetPositions()
     {
         factoryPosition = new List<Vector3>();
         spawnPositions = new List<Vector3>();
         houses = new List<GameObject>();
-        players = new List<Vector3>();
+        players = new List<Transform>();
     }
 
     private void OnDrawGizmos()
@@ -43,7 +49,7 @@ public class City : MonoBehaviour {
             Gizmos.DrawWireSphere(v, 1);
             Gizmos.DrawIcon(v, "car.png", true);
         }
-        foreach (Vector3 v in players)
-            Gizmos.DrawIcon(v, "player.png", true);
+        foreach(Transform v in players)
+            Gizmos.DrawIcon(v.position, "player.png", true);
     }
 }

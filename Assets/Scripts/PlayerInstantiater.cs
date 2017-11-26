@@ -6,27 +6,33 @@ using XInputDotNetPure; // Required in C#
 public class PlayerInstantiater : MonoBehaviour {
 
 	public GameObject playerPrefab;
-	public int amountOfPlayers = 0;
-
-	public PlayerIndex playerIndex = (PlayerIndex)1;
-	public int guiOffSet = 150;
-	GamePadState state;
-	GamePadState prevState;
+    public GameObject cameraPrefab;
 
 	// Use this for initialization
 	void Start () {
-		//state.IsConnected
+        City city = FindObjectOfType<City>();
+        CameraSplitter camSplit = GetComponent<CameraSplitter>();
 
+        List<Camera> cams = new List<Camera>();
+
+        int amount = 0;
 		for(int i = 0; i < 4; i++){
 			GamePadState state = GamePad.GetState((PlayerIndex)i);
-			Debug.LogWarning (state.IsConnected);
-			if(state.IsConnected){
-				amountOfPlayers++;
-			
 
-				GameObject obj = Instantiate (playerPrefab, Vector3.zero, Quaternion.identity);
+			if(state.IsConnected)
+            {
+                GameObject obj = Instantiate(playerPrefab, city.spawnPositions[i], Quaternion.identity);
 				obj.GetComponent<PlayerInput>().playerIndex = (PlayerIndex)i;
+                city.players.Add(obj.transform);
+
+                GameObject cam = Instantiate(cameraPrefab, city.spawnPositions[i] + (Vector3.back * 2), Quaternion.identity);
+                cams.Add(cam.GetComponent<Camera>());
+
+                amount++;
 			}
 		}
+
+        camSplit.cameras = cams.ToArray();
+        camSplit.ConfigureCameras(amount);
 	}
 }

@@ -48,6 +48,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1964131336221740}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 914c82c29696ecf45bd61e7124693784, type: 3}
+  m_Script: {fileID: 11500000, guid: 39bb791b993616a43853c88b0a79acd4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerPrefab: {fileID: 0}
+  amountOfPlayers: 0
+  playerIndex: 1
+  guiOffSet: 150
