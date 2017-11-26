@@ -167,7 +167,9 @@ public class Vehicle : MonoBehaviour
         m_rb = GetComponent<Rigidbody>();
 
         m_engineSource = GetComponent<AudioSource>();
+
         m_horns = new List<AudioClip>(Resources.LoadAll<AudioClip>("Sounds/Horns"));
+        Helper.Shuffle(m_horns);
 
         foreach (Transform comp in transform)
         {
@@ -212,9 +214,15 @@ public class Vehicle : MonoBehaviour
                     // TODO: Add support for wheel models.
                 }
             }
-            else if (comp.name.ToLower().Contains("horn"))
+            else if (comp.name.ToLower().Contains("sound"))
             {
-                m_hornSource = comp.GetComponent<AudioSource>();
+                foreach(Transform sound in comp)
+                {
+                    if(sound.name.ToLower().Contains("horn"))
+                    {
+                        m_hornSource = sound.GetComponent<AudioSource>();
+                    }
+                }
             }
         }
     }
@@ -250,24 +258,13 @@ public class Vehicle : MonoBehaviour
         }
         m_currentBoostTime = Mathf.Clamp(m_currentBoostTime, 0, maxBoostTime);
 
-        if(m_vehicleResetTimeout>0)
+        if (m_vehicleResetTimeout > 0)
         {
             m_vehicleResetTimeout -= Time.deltaTime;
         }
-        Debug.Log(m_vehicleResetTimeout);
         //Update the controller state
         prevState = state;
         state = GamePad.GetState(playerIndex);
-
-        Steer(state.ThumbSticks.Right.X);
-        if (state.ThumbSticks.Right.Y > 0)
-        {
-            Accelerate(state.ThumbSticks.Right.Y);
-        }
-        else
-        {
-            Break(state.ThumbSticks.Right.Y);
-        }
 
         Break(0);
 
@@ -319,7 +316,7 @@ public class Vehicle : MonoBehaviour
             ResetVehicle();
         }
 
-        if(Input.GetKeyDown(KeyCode.H))
+        if (Input.GetKeyDown(KeyCode.H))
         {
             Horn();
         }
@@ -415,7 +412,7 @@ public class Vehicle : MonoBehaviour
             direction = Mathf.Sign(direction);
         }
         amount = Mathf.Clamp01(amount);
-        //Debug.Log("Steer: " + direction + " " + amount);
+        Debug.Log("Steer: " + direction + " " + amount);
 
         if (m_wFR)
         {
@@ -445,9 +442,9 @@ public class Vehicle : MonoBehaviour
 
     public void Horn()
     {
-        if(!m_hornSource.isPlaying)
+        if (!m_hornSource.isPlaying)
         {
-            m_hornSource.clip = m_horns[Random.Range(0, m_horns.Count - 1)];
+            m_hornSource.clip = m_horns[(int)playerIndex];
             m_hornSource.pitch = 1 + Random.Range(-0.075f, 0.075f);
             m_hornSource.Play();
         }
@@ -456,6 +453,6 @@ public class Vehicle : MonoBehaviour
     public void EngineSound()
     {
         m_engineSource.pitch = 0.5f + SpeedPercentage / 2f;
-        m_engineSource.volume = 0.1f + SpeedPercentage ;
+        m_engineSource.volume = 0.1f + SpeedPercentage;
     }
 }
