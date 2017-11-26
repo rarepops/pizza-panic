@@ -5,7 +5,7 @@ using UnityEngine;
 public class City : MonoBehaviour {
     public List<Vector3> factoryPosition;
     public List<Vector3> spawnPositions;
-    public List<Vector3> houses;
+    public List<GameObject> houses;
     public List<Vector3> players;
 
 	// Use this for initialization
@@ -18,11 +18,16 @@ public class City : MonoBehaviour {
 		
 	}
 
+    public GameObject GetRandomHouse()
+    {
+        return houses[UnityEngine.Random.Range(0, houses.Count - 1)];
+    }
+
     public void ResetPositions()
     {
         factoryPosition = new List<Vector3>();
         spawnPositions = new List<Vector3>();
-        houses = new List<Vector3>();
+        houses = new List<GameObject>();
         players = new List<Vector3>();
     }
 

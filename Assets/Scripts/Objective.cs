@@ -13,17 +13,16 @@ public class Objective : MonoBehaviour {
     public ObjectiveState state;
     public ResourceType objective = ResourceType.None;
 
+    private City city;
+    public GameObject objectiveHouse;
+
 	// Use this for initialization
 	void Start ()
     {
         resourceHandler = GameObject.FindObjectOfType<ResourceHandler>();   // Just to make sure. I PRESUME THAT ONLY ONE RESOURCEHANDLER EXIST
+        city = FindObjectOfType<City>();
 
         StartCoroutine(SearchForNewObjective());
-    }
-
-    void Update()
-    {
-        
     }
 
     void FixedUpdate()
@@ -61,7 +60,7 @@ public class Objective : MonoBehaviour {
         while(objective == ResourceType.None)
         {   
             objective = resourceHandler.RandomResourceTypeInPool();
-            Debug.Log("GIVEN: " + objective);
+            objectiveHouse = city.GetRandomHouse();
 
             yield return null;
         }

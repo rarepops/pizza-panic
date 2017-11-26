@@ -287,6 +287,11 @@ Prefab:
       propertyPath: m_RootOrder
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 114476751913316096, guid: 152dfdf0e796719479a2a41230463b70,
+        type: 2}
+      propertyPath: maxTorque
+      value: 300
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 100100000, guid: 152dfdf0e796719479a2a41230463b70, type: 2}
   m_IsPrefabParent: 0
