@@ -15,6 +15,7 @@ public class PlayerOptIn : MonoBehaviour {
 	public GameObject cameraPrefab;
 	public GameObject arrowPrefab;
 	private int amountOfPlayers;
+	private bool gameStarted = false;
 
 	void Start(){
 		for(int i = 0; i < 4; i++){
@@ -41,6 +42,7 @@ public class PlayerOptIn : MonoBehaviour {
 
 		if(gamePadStates[0].Buttons.Start == ButtonState.Pressed){
 			StartPlayerInstantiate ();
+
 		}
 	}
 
@@ -55,6 +57,12 @@ public class PlayerOptIn : MonoBehaviour {
 	}
 
 	public void StartPlayerInstantiate(){
+
+		if (gameStarted)
+			return;
+
+		gameStarted = true;
+
 		City city = FindObjectOfType<City>();
 		CameraSplitter camSplit = GetComponent<CameraSplitter>();
 
