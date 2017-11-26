@@ -184,6 +184,7 @@ GameObject:
   - component: {fileID: 114608367403843002}
   - component: {fileID: 114945985683671368}
   - component: {fileID: 114815325496164270}
+  - component: {fileID: 135530105569100044}
   m_Layer: 0
   m_Name: Taxi
   m_TagString: Untagged
@@ -342,7 +343,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1778001392398604}
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.115833, y: 0.65, z: 6.1666546}
+  m_LocalPosition: {x: -0.20974094, y: 0.65000015, z: -17.604372}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 4435665757057714}
@@ -373,7 +374,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1589184044561100}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.3552, z: -0.1711}
+  m_LocalPosition: {x: 0, y: 0.436, z: -0.1711}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 4525857535161584}
@@ -998,6 +999,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pickupSpot: {fileID: 4589754897406834}
+--- !u!135 &135530105569100044
+SphereCollider:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1778001392398604}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.6
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!146 &146099193419244058
 WheelCollider:
   m_ObjectHideFlags: 1
