@@ -7,7 +7,7 @@ public class PlayerInput : MonoBehaviour
 {
     public Vehicle vehicle;
     public PlayerIndex playerIndex;
-    public bool isKeyboardControlled;
+    public bool keyboardControl;
 
     private GamePadState state;
     private GamePadState prevState;
@@ -24,7 +24,7 @@ public class PlayerInput : MonoBehaviour
 
     void Update()
     {
-        if (!isKeyboardControlled)
+        if (!keyboardControl)
         {
 
             prevState = state;

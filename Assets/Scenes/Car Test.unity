@@ -928,7 +928,7 @@ Prefab:
     - target: {fileID: 114312554743240468, guid: 152dfdf0e796719479a2a41230463b70,
         type: 2}
       propertyPath: isKeyboardControlled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 100100000, guid: 152dfdf0e796719479a2a41230463b70, type: 2}

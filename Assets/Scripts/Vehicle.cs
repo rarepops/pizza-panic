@@ -149,7 +149,7 @@ public class Vehicle : MonoBehaviour
     [SerializeField]
     private float m_currentBoostTime;
     [SerializeField]
-    private float m_vehicleResetTimeout;
+    private float m_vehicleResetTimeout=4;
     private float m_currentBoostRegenTimeout;
 
     [SerializeField]
@@ -250,7 +250,6 @@ public class Vehicle : MonoBehaviour
         {
             m_vehicleResetTimeout -= Time.deltaTime;
         }
-
     }
 
     private void FixedUpdate()
@@ -279,7 +278,7 @@ public class Vehicle : MonoBehaviour
             direction = Mathf.Sign(direction);
         }
         amount = Mathf.Clamp01(Mathf.Abs(amount));
-        Debug.Log("Acceleration: " + direction + " " + amount);
+        //Debug.Log("Acceleration: " + direction + " " + amount);
 
         if (Drive == DriveType.AWD || Drive == DriveType.RWD)
         {
