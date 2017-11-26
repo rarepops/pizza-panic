@@ -25,9 +25,9 @@ public class ObjectivePointer : MonoBehaviour {
 		widthFOVAngle = ((_camera.fieldOfView - FOV_OFFSET) * _camera.aspect) / 2;
 		aspect = _camera.aspect;
 	}
-	
 
-	void Update () {
+
+	void Update() {
 		// If we do not have an objective; return
 		if(!objective)
 			return;
@@ -54,15 +54,16 @@ public class ObjectivePointer : MonoBehaviour {
 
 			position = _screenCenter;
 
-			float t = Mathf.Abs((angle+90.0f)%270.0f) / (90.0f + 90.0f - widthFOVAngle);
+			float t = Mathf.Abs((angle + 90.0f) % 270.0f) / (90.0f + 90.0f - widthFOVAngle);
 			float x = target.x * (1.0f + angleTransformationCurve.Evaluate(Mathf.Clamp(t, 0.0f, 1.0f)));
 
 			if(Mathf.Abs(x) / Mathf.Abs(target.z) < aspect) {
-				position.y += Mathf.Sign(target.z) * Screen.height / 2;
+				position.y += Mathf.Sign(target.z) * ((Screen.height / 2) - (_iconTransform.rect.height / 2));
 				position.x += target.x * Screen.width / 2;
-			} else {
+			}
+			else {
 				position.y += target.z * Screen.height / 2;
-				position.x += Mathf.Sign(target.x) * Screen.width / 2;
+				position.x += Mathf.Sign(target.x) * ((Screen.width / 2) - (_iconTransform.rect.width / 2));
 			}
 		}
 
