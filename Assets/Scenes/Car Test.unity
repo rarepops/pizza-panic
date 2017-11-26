@@ -448,6 +448,16 @@ Prefab:
       propertyPath: m_RootOrder
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 114312554743240468, guid: 152dfdf0e796719479a2a41230463b70,
+        type: 2}
+      propertyPath: keyboardControl
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 114476751913316096, guid: 152dfdf0e796719479a2a41230463b70,
+        type: 2}
+      propertyPath: maxSpeed
+      value: 80
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 100100000, guid: 152dfdf0e796719479a2a41230463b70, type: 2}
   m_IsPrefabParent: 0

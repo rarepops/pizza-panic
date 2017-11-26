@@ -12,7 +12,7 @@ public class PlayerInput : MonoBehaviour
     private GamePadState state;
     private GamePadState prevState;
 
-    void Awake()
+    private void Awake()
     {
         vehicle = GetComponent<Vehicle>();
     }
@@ -77,7 +77,7 @@ public class PlayerInput : MonoBehaviour
 
             if (Input.GetKey(KeyCode.S))
             {
-                if (vehicle.CurrentSpeed < 0.1f)
+                if (vehicle.CurrentSpeed < 1f)
                 {
                     vehicle.Accelerate(-1);
                 }

@@ -31,8 +31,6 @@ public class Vehicle : MonoBehaviour
 
     public bool isBoosting;
 
-
-
     public enum DriveType
     {
         FWD,
@@ -100,6 +98,14 @@ public class Vehicle : MonoBehaviour
         }
     }
 
+    public float CalculatedMaxSpeed
+    {
+        get
+        {
+            return maxSpeed * (isBoosting ? 1.1f : 1f);
+        }
+    }
+
     public float SpeedPercentage
     {
         get
@@ -117,7 +123,7 @@ public class Vehicle : MonoBehaviour
         {
             if (m_rb)
             {
-                return m_rb.velocity.magnitude * 3.6f;
+                return m_rb.velocity.z * 3.6f;
             }
             return 0;
         }
@@ -149,7 +155,7 @@ public class Vehicle : MonoBehaviour
     [SerializeField]
     private float m_currentBoostTime;
     [SerializeField]
-    private float m_vehicleResetTimeout=4;
+    private float m_vehicleResetTimeout = 4;
     private float m_currentBoostRegenTimeout;
 
     [SerializeField]
@@ -278,28 +284,52 @@ public class Vehicle : MonoBehaviour
             direction = Mathf.Sign(direction);
         }
         amount = Mathf.Clamp01(Mathf.Abs(amount));
-        //Debug.Log("Acceleration: " + direction + " " + amount);
+        Debug.Log("Acceleration: " + direction + " " + amount);
+        Debug.Log("Speed: " + CurrentSpeed);
 
-        if (Drive == DriveType.AWD || Drive == DriveType.RWD)
+        if ((direction > 0 && CurrentSpeed <= maxSpeed) || (direction < 0 && CurrentSpeed > -maxSpeed * 0.1f))
+        {
+            if (Drive == DriveType.AWD || Drive == DriveType.RWD)
+            {
+                if (m_wRR)
+                {
+                    m_wRR.motorTorque = direction * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * RearSplitRatio * amount;
+                }
+                if (m_wRL)
+                {
+                    m_wRL.motorTorque = direction * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * RearSplitRatio * amount;
+                }
+            }
+            if (Drive == DriveType.AWD || Drive == DriveType.FWD)
+            {
+                if (m_wFR)
+                {
+                    m_wFR.motorTorque = direction * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * ForwardSplitRatio * amount;
+                }
+                if (m_wFL)
+                {
+                    m_wFL.motorTorque = direction * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * ForwardSplitRatio * amount;
+                }
+            }
+        }
+        else
         {
             if (m_wRR)
             {
-                m_wRR.GetComponent<WheelCollider>().motorTorque = direction * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * RearSplitRatio * amount;
+                m_wRR.motorTorque = 0;
             }
             if (m_wRL)
             {
-                m_wRL.GetComponent<WheelCollider>().motorTorque = direction * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * RearSplitRatio * amount;
+                m_wRL.motorTorque = 0;
             }
-        }
-        if (Drive == DriveType.AWD || Drive == DriveType.FWD)
-        {
+
             if (m_wFR)
             {
-                m_wFR.GetComponent<WheelCollider>().motorTorque = direction * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * ForwardSplitRatio * amount;
+                m_wFR.motorTorque = 0;
             }
             if (m_wFL)
             {
-                m_wFL.GetComponent<WheelCollider>().motorTorque = direction * maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * ForwardSplitRatio * amount;
+                m_wFL.motorTorque = 0;
             }
         }
     }
@@ -380,7 +410,7 @@ public class Vehicle : MonoBehaviour
 
     public void EngineSound()
     {
-        m_engineSource.pitch = 0.5f + SpeedPercentage / 2f;
-        m_engineSource.volume = 0.1f + SpeedPercentage;
+        m_engineSource.pitch = 0.5f + Mathf.Abs(SpeedPercentage) / 2f;
+        m_engineSource.volume = 0.1f + Mathf.Abs(SpeedPercentage);
     }
 }
