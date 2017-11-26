@@ -250,50 +250,50 @@ public class Vehicle : MonoBehaviour
         //    Break(state.ThumbSticks.Right.Y);
         //}
 
-        Break(0);
-
-        if (Input.GetKey(KeyCode.A))
-        {
-            Steer(-1);
-        }
-        else if (Input.GetKey(KeyCode.D))
-        {
-            Steer(1);
-        }
-        else
-        {
-            Steer(0);
-        }
-
-        if (Input.GetKey(KeyCode.S))
-        {
-            if (CurrentSpeed < 5)
-            {
-                Accelerate(-1);
-            }
-            else
-            {
-                Break(1);
-            }
-        }
-
-        else if (Input.GetKey(KeyCode.W))
-        {
-            Accelerate(1);
-        }
-        else
-        {
-            Accelerate(0);
-        }
-
-        if (Input.GetKey(KeyCode.LeftShift))
-        {
-            isBoosting = true;
-        }
-        else
-        {
-            isBoosting = false;
-        }
+//        Break(0);
+//
+//        if (Input.GetKey(KeyCode.A))
+//        {
+//            Steer(-1);
+//        }
+//        else if (Input.GetKey(KeyCode.D))
+//        {
+//            Steer(1);
+//        }
+//        else
+//        {
+//            Steer(0);
+//        }
+//
+//        if (Input.GetKey(KeyCode.S))
+//        {
+//            if (CurrentSpeed < 5)
+//            {
+//                Accelerate(-1);
+//            }
+//            else
+//            {
+//                Break(1);
+//            }
+//        }
+//
+//        else if (Input.GetKey(KeyCode.W))
+//        {
+//            Accelerate(1);
+//        }
+//        else
+//        {
+//            Accelerate(0);
+//        }
+//
+//        if (Input.GetKey(KeyCode.LeftShift))
+//        {
+//            isBoosting = true;
+//        }
+//        else
+//        {
+//            isBoosting = false;
+//        }
     }
 
     private void FixedUpdate()
