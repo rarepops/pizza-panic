@@ -250,6 +250,8 @@ public class Vehicle : MonoBehaviour
         //    Break(state.ThumbSticks.Right.Y);
         //}
 
+        Break(0);
+
         if (Input.GetKey(KeyCode.A))
         {
             Steer(-1);
@@ -267,7 +269,6 @@ public class Vehicle : MonoBehaviour
         {
             if (CurrentSpeed < 5)
             {
-                Debug.Log("REVERSE");
                 Accelerate(-1);
             }
             else
@@ -275,12 +276,8 @@ public class Vehicle : MonoBehaviour
                 Break(1);
             }
         }
-        else
-        {
-            Break(0);
-        }
 
-        if (Input.GetKey(KeyCode.W))
+        else if (Input.GetKey(KeyCode.W))
         {
             Accelerate(1);
         }
@@ -324,6 +321,8 @@ public class Vehicle : MonoBehaviour
         {
             direction = Mathf.Sign(direction);
         }
+        amount = Mathf.Clamp01(amount);
+        Debug.Log("Acceleration: " + direction + " " + amount);
 
         if (Drive == DriveType.AWD || Drive == DriveType.RWD)
         {
@@ -355,6 +354,8 @@ public class Vehicle : MonoBehaviour
     /// <param name="amount">Normalized between 0 and 1. 1 = max breaking.</param>
     public void Break(float amount = 1)
     {
+        amount = Mathf.Clamp01(amount);
+
         if (m_wFR)
         {
             m_wFR.brakeTorque = amount * maxBreakTorque;
@@ -384,6 +385,9 @@ public class Vehicle : MonoBehaviour
         {
             direction = Mathf.Sign(direction);
         }
+        amount = Mathf.Clamp01(amount);
+
+        Debug.Log("Steer: " + direction + " " + amount);
 
         if (m_wFR)
         {
