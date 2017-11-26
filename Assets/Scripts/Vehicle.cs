@@ -9,20 +9,25 @@ using XInputDotNetPure; // Required in C#
 
 public class Vehicle : MonoBehaviour
 {
-	//XInputVaribles, 
-	GamePadState state;
-	GamePadState prevState;
-	private PlayerIndex playerIndex = PlayerIndex.One;
-
+    [Tooltip("In kmph.")]
+    public float maxSpeed = 160;
     public float maxTorque = 100;
+    public float maxBoostTime = 5f;
+    [Range(0.1f, 2f)]
+    [Tooltip("The percentage of torque that is added when boosting.")]
+    public float boostTorquePercentage = 0.2f;
+    [Tooltip("The time it takes for boost to start regenerating.")]
+    public float boostRegenTimeout = 2;
     public float maxBreakTorque = 200;
     public float maxSteeringAngle = 45;
     [Tooltip("How fast the wheels will turn. In angles per second.")]
     public float steeringResponse = 90;
-
+    public float downforceMultiplier = 1;
     [Tooltip("Left = More Forward bias. Right = More Rear bias. Epsilon = 0.1")]
     [Range(0f, 1f)]
     public float torqueSplitRatio = 1f;
+
+    public bool isBoosting;
 
     public enum DriveType
     {
@@ -80,102 +85,219 @@ public class Vehicle : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Returns the normalized boost percentage.
+    /// </summary>
+    public float BoostPercentage
+    {
+        get
+        {
+            return m_currentBoostTime / maxBoostTime;
+        }
+    }
+
+    /// <summary>
+    /// Returns the current speed in kmph.
+    /// </summary>
+    public float CurrentSpeed
+    {
+        get
+        {
+            if (rb)
+            {
+                return rb.velocity.magnitude * 3.6f;
+            }
+            return 0;
+        }
+    }
+
+    public float CalculatedDownforce
+    {
+        get
+        {
+            return CurrentSpeed * downforceMultiplier;
+        }
+    }
+
+    public bool CanBoost
+    {
+        get
+        {
+            return m_currentBoostTime > 0 ? true : false;
+        }
+    }
+
     private WheelCollider m_wFR;
     private WheelCollider m_wFL;
     private WheelCollider m_wRR;
     private WheelCollider m_wRL;
 
+    //XInputVaribles,
+    private GamePadState state;
+    private GamePadState prevState;
+    private PlayerIndex playerIndex = PlayerIndex.One;
 
+    [Space(10)]
+    [Header("Monitoring - do not modify below this")]
+    [SerializeField]
+    private float m_currentBoostTime;
+    [SerializeField]
+    private float m_currentBoostRegenTimeout;
+
+    private Rigidbody rb;
 
     private void Awake()
     {
-        foreach (Transform axle in transform)
+        rb = GetComponent<Rigidbody>();
+
+        foreach (Transform comp in transform)
         {
-            if (axle.name.ToLower().Contains("front"))
+            if (comp.name.ToLower().Contains("collider"))
             {
-                foreach (Transform wheel in axle)
+                foreach (Transform axle in comp)
                 {
-                    if (wheel.name.ToLower().Contains("right"))
+                    if (axle.name.ToLower().Contains("front"))
                     {
-                        m_wFR = wheel.GetChild(0).gameObject.GetComponent<WheelCollider>();
+                        foreach (Transform wheel in axle)
+                        {
+                            if (wheel.name.ToLower().Contains("right"))
+                            {
+                                m_wFR = wheel.GetChild(0).gameObject.GetComponent<WheelCollider>();
+                            }
+                            else if (wheel.name.ToLower().Contains("left"))
+                            {
+                                m_wFL = wheel.GetChild(0).gameObject.GetComponent<WheelCollider>();
+                            }
+                        }
                     }
-                    else if (wheel.name.ToLower().Contains("left"))
+                    else if (axle.name.ToLower().Contains("back"))
                     {
-                        m_wFL = wheel.GetChild(0).gameObject.GetComponent<WheelCollider>();
+                        foreach (Transform wheel in axle)
+                        {
+                            if (wheel.name.ToLower().Contains("right"))
+                            {
+                                m_wRR = wheel.GetChild(0).gameObject.GetComponent<WheelCollider>();
+                            }
+                            else if (wheel.name.ToLower().Contains("left"))
+                            {
+                                m_wRL = wheel.GetChild(0).gameObject.GetComponent<WheelCollider>();
+                            }
+                        }
                     }
                 }
             }
-            else if (axle.name.ToLower().Contains("back"))
+            else if (comp.name.ToLower().Contains("model"))
             {
-                foreach (Transform wheel in axle)
+                foreach (Transform axle in comp)
                 {
-                    if (wheel.name.ToLower().Contains("right"))
-                    {
-                        m_wRR = wheel.GetChild(0).gameObject.GetComponent<WheelCollider>();
-                    }
-                    else if (wheel.name.ToLower().Contains("left"))
-                    {
-                        m_wRL = wheel.GetChild(0).gameObject.GetComponent<WheelCollider>();
-                    }
+
                 }
             }
         }
     }
 
-	//Displays the stick values
-	void OnGUI()
-	{
-		string text = string.Format ("Controller {0}\n", playerIndex);
-		text += string.Format("Sticks \t Left \t {0}  {1} \n \t Right \t {2}  {3}\n", state.ThumbSticks.Left.X, state.ThumbSticks.Left.Y, state.ThumbSticks.Right.X, state.ThumbSticks.Right.Y);
-		GUI.Label(new Rect(0, 0, Screen.width, Screen.height), text);
-	}
+    //Displays the stick values
+    void OnGUI()
+    {
+        string text = string.Format("Controller {0}\n", playerIndex);
+        text += string.Format("Sticks \t Left \t {0}  {1} \n \t Right \t {2}  {3}\n", state.ThumbSticks.Left.X, state.ThumbSticks.Left.Y, state.ThumbSticks.Right.X, state.ThumbSticks.Right.Y);
+        GUI.Label(new Rect(0, 0, Screen.width, Screen.height), text);
+    }
 
     private void Update()
     {
-        //Debug.Log("Forward: " + ForwardSplitRatio * 100 + " Rear: " + RearSplitRatio * 100);
+        if (!isBoosting)
+        {
+            // If is not boosting, will try to regenerate if the timeout has elapsed.
+            if (m_currentBoostRegenTimeout < 0)
+            {
+                m_currentBoostTime += Time.deltaTime;
+            }
+            else
+            {
+                m_currentBoostRegenTimeout -= Time.deltaTime;
+            }
+        }
+        else
+        {
+            m_currentBoostRegenTimeout = boostRegenTimeout;
+            m_currentBoostTime -= Time.deltaTime;
+        }
+        m_currentBoostTime = Mathf.Clamp(m_currentBoostTime, 0, maxBoostTime);
 
-		//Update the controller state
-		prevState = state;
-		state = GamePad.GetState(playerIndex);
+        if (rb)
+        {
+
+        }
+
+        //Update the controller state
+        prevState = state;
+        state = GamePad.GetState(playerIndex);
 
 
-		Steer (state.ThumbSticks.Right.X); 
-		if(state.ThumbSticks.Right.Y > 0){
-			Accelerate (state.ThumbSticks.Right.Y);
-		} else {
-			Break (state.ThumbSticks.Right.Y); 
-		}
+        //Steer(state.ThumbSticks.Right.X);
+        //if (state.ThumbSticks.Right.Y > 0)
+        //{
+        //    Accelerate(state.ThumbSticks.Right.Y);
+        //}
+        //else
+        //{
+        //    Break(state.ThumbSticks.Right.Y);
+        //}
 
-//        if (Input.GetKey(KeyCode.A))
-//        {
-//            Steer(-1);
-//        }
-//        else if (Input.GetKey(KeyCode.D))
-//        {
-//            Steer(1);
-//        }
-//        else
-//        {
-//            Steer(0);
-//        }
-//
-//        if (Input.GetKey(KeyCode.S))
-//        {
-//            Break(1);
-//        }
-//        else
-//        {
-//            Break(0);
-//        }
-//
-//        if (Input.GetKey(KeyCode.W))
-//        {
-//            Accelerate(1);
-//        }
-//        else
-//        {
-//            Accelerate(0);
-//        }
+        if (Input.GetKey(KeyCode.A))
+        {
+            Steer(-1);
+        }
+        else if (Input.GetKey(KeyCode.D))
+        {
+            Steer(1);
+        }
+        else
+        {
+            Steer(0);
+        }
+
+        if (Input.GetKey(KeyCode.S))
+        {
+            Break(1);
+        }
+        else
+        {
+            Break(0);
+        }
+
+        if (Input.GetKey(KeyCode.W))
+        {
+            Accelerate(1);
+        }
+        else
+        {
+            Accelerate(0);
+        }
+
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            isBoosting = true;
+        }
+        else
+        {
+            isBoosting = false;
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        rb.AddForce(-rb.transform.up * CalculatedDownforce, ForceMode.Force);
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (rb)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawLine(rb.transform.position, rb.transform.position + rb.transform.up * CalculatedDownforce);
+        }
     }
 
     /// <summary>
@@ -188,22 +310,22 @@ public class Vehicle : MonoBehaviour
         {
             if (m_wRR)
             {
-                m_wRR.GetComponent<WheelCollider>().motorTorque = maxTorque * RearSplitRatio * amount;
+                m_wRR.GetComponent<WheelCollider>().motorTorque = maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * RearSplitRatio * amount;
             }
             if (m_wRL)
             {
-                m_wRL.GetComponent<WheelCollider>().motorTorque = maxTorque * RearSplitRatio * amount;
+                m_wRL.GetComponent<WheelCollider>().motorTorque = maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * RearSplitRatio * amount;
             }
         }
         if (Drive == DriveType.AWD || Drive == DriveType.FWD)
         {
             if (m_wFR)
             {
-                m_wFR.GetComponent<WheelCollider>().motorTorque = maxTorque * ForwardSplitRatio * amount;
+                m_wFR.GetComponent<WheelCollider>().motorTorque = maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * ForwardSplitRatio * amount;
             }
             if (m_wFL)
             {
-                m_wFL.GetComponent<WheelCollider>().motorTorque = maxTorque * ForwardSplitRatio * amount;
+                m_wFL.GetComponent<WheelCollider>().motorTorque = maxTorque * (1 + (isBoosting && CanBoost ? boostTorquePercentage : 0)) * ForwardSplitRatio * amount;
             }
         }
     }
