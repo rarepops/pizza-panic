@@ -197,8 +197,13 @@ public class CityGenerator : MonoBehaviour
         house.transform.parent = root.transform;
         house.transform.localPosition = new Vector3(-.5f, 0.5f, -.5f);
 
-        if (objectiveHouse)
-            GetComponent<City>().houses.Add(root.transform.position + (Vector3.up * 1.25f));
+        if (objectiveHouse) {
+            collider = root.transform.parent.gameObject.AddComponent<BoxCollider>();
+            collider.size = new Vector3(3, 10, 3);
+            collider.isTrigger = true;
+            GetComponent<City>().houses.Add(root.transform.parent.gameObject);
+            root.transform.parent.gameObject.tag = "DeliverZone";
+        }
 
         int randomMiddle = UnityEngine.Random.Range(0, 2);
         for(int i = 0; i < randomMiddle; i++)

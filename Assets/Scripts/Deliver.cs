@@ -6,6 +6,7 @@ public class Deliver : MonoBehaviour {
     public Transform pickupSpot;
     private Objective objective;
 
+
 	// Use this for initialization
 	void Start ()
     {
@@ -20,7 +21,7 @@ public class Deliver : MonoBehaviour {
         if (pickupSpot.childCount == 0) return;
         if (!objective.HasPickedUpObjective()) return;
 
-        if (other.CompareTag("DeliverZone") && objective.HasPickedUpObjective()){ 
+        if (objective.HasPickedUpObjective() && other.CompareTag("DeliverZone") && objective.objectiveHouse == other.gameObject){ 
             objective.Deliver();
         }
     }
