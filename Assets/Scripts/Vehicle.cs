@@ -35,7 +35,7 @@ public class Vehicle : MonoBehaviour
 
 	public float fuelStartLevel = 100.0f;
 	public float fuelTickRate = 1.0f;
-	public Image fuelMeter;
+	public Image fuelMeter, stripes;
     public float fuel;
 
 	public enum DriveType
@@ -260,6 +260,13 @@ public class Vehicle : MonoBehaviour
 		fuel -= fuelTickRate * Time.deltaTime;
 		fuelMeter.fillAmount = Mathf.Clamp((fuel / fuelStartLevel), 0, 1);
 
+        if(fuel <= 50)
+        {
+            if (!stripes.GetComponent<Image>().enabled)
+                stripes.GetComponent<Image>().enabled = true;
+            return;
+        }
+
 
 		EngineSound();
 
@@ -311,6 +318,9 @@ public class Vehicle : MonoBehaviour
     /// <param name="amount">Normalized between 0 and 1. 1 = maximum.</param>
     public void Accelerate(float direction, float amount = 1)
     {
+        if (fuel <= 50)
+            return;
+
         if (direction != 0)
         {
             direction = Mathf.Sign(direction);
@@ -373,6 +383,9 @@ public class Vehicle : MonoBehaviour
     /// <param name="amount">Normalized between 0 and 1. 1 = maximum.</param>
     public void Break(float amount = 1)
     {
+        if (fuel <= 50)
+            return;
+
         amount = Mathf.Clamp01(Mathf.Abs(amount));
 
         m_tireScreechingSource.volume += SpeedPercentage * amount / 2;
@@ -402,6 +415,9 @@ public class Vehicle : MonoBehaviour
     /// <param name="amount">Normalized between 0 and 1. 1 = max steering.</param>
     public void Steer(float direction, float amount = 1)
     {
+        if (fuel <= 50)
+            return;
+
         if (direction != 0)
         {
             direction = Mathf.Sign(direction);
@@ -449,6 +465,11 @@ public class Vehicle : MonoBehaviour
 
     public void EngineSound()
     {
+        if (fuel <= 50) { 
+            m_engineSource.volume = 0f;
+            return;
+        }
+
         m_engineSource.pitch = 0.5f + Mathf.Abs(SpeedPercentage) / 2f;
         m_engineSource.volume = 0.1f + (Mathf.Abs(SpeedPercentage) * 5f);
     }
