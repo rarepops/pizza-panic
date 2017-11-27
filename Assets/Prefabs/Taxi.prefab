@@ -1408,7 +1408,7 @@ MonoBehaviour:
   downforceMultiplier: 1
   torqueSplitRatio: 0.6
   isBoosting: 0
-  fuelStartLevel: 100
+  fuelStartLevel: 250
   fuelTickRate: 1
   fuelMeter: {fileID: 0}
   stripes: {fileID: 0}

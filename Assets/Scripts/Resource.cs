@@ -20,6 +20,8 @@ public class Resource : MonoBehaviour {
 
 	public void SetType(ResourceType type){
 		this.type = type;
+		GetComponent<MeshRenderer>().material.color = colors[(int)type];
+		gameObject.name = "Resource " + type;
 	}
 }
 

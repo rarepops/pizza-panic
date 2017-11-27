@@ -43,6 +43,9 @@ public class ResourceHandler: MonoBehaviour {
 		//       resourcePool.Add(Instantiate(resourcePrefab, transform.position, UnityEngine.Random.rotationUniform).GetComponent<Resource>());
 		Vector3 randFactoryPosition = city.factoryPosition[UnityEngine.Random.Range(0, city.factoryPosition.Count)];
 		Vector3 rndCircle = UnityEngine.Random.onUnitSphere;
+		res.transform.parent = null;
+		res.GetComponent<Rigidbody>().isKinematic = false;
+		res.GetComponent<Rigidbody>().mass = 1;
 		rndCircle.y = 0;
 		randFactoryPosition += rndCircle * 2;
 		res.transform.position = randFactoryPosition;
@@ -62,7 +65,7 @@ public class ResourceHandler: MonoBehaviour {
 			Resource resource = Instantiate(resourcePrefab, randFactoryPosition, UnityEngine.Random.rotationUniform).GetComponent<Resource>();
 			resource.SetType((ResourceType)i);
 			resourcePool.Add(resource);
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(1f);
         }
     }
 }
