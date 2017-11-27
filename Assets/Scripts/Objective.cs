@@ -30,7 +30,7 @@ public class Objective : MonoBehaviour {
     private Transform FindNearestResourceOfObjectiveType()
     {
         List<Transform> trans = new List<Transform>();
-        for(int i = 0; i < resourceHandler.resourcePool.Count - 1;i++)
+        for(int i = 0; i < resourceHandler.resourcePool.Count;i++)
         {
             trans.Add(resourceHandler.resourcePool[i].transform);
         }
@@ -39,10 +39,10 @@ public class Objective : MonoBehaviour {
         if (resourceLocations.Length <= 0)
             return null;
 
-        Transform t = transform;
+        Transform t = null;
         float dist = 100000;
 
-        for(int i = 1; i < resourceLocations.Length;i++)
+        for(int i = 0; i < resourceLocations.Length;i++)
         {
             if (resourceLocations[i].GetComponent<Resource>().type != objectiveType) continue;
 
@@ -94,13 +94,13 @@ public class Objective : MonoBehaviour {
     IEnumerator SearchForNewObjective()
     {
         objectiveType = ResourceType.None;
-        yield return null;
+        yield return new WaitForEndOfFrame();
 
         while(objectiveType == ResourceType.None)
         {   
             objectiveType = resourceHandler.RandomResourceTypeInPool();
 
-            yield return null;
+            yield return new WaitForEndOfFrame();
         }
 
         house = city.GetRandomHouse();

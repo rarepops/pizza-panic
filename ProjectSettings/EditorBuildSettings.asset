@@ -4,4 +4,10 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/CharacterSelectMenu.unity
+    guid: 3a82f261404210141b1ed2ac40037ee9
+  - enabled: 1
+    path: Assets/Scenes/City.unity
+    guid: 71fdee66a6e17144ebdb9b479d0565eb
