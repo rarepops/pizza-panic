@@ -1394,6 +1394,9 @@ MonoBehaviour:
   downforceMultiplier: 1
   torqueSplitRatio: 0.6
   isBoosting: 0
+  fuelStartLevel: 100
+  fuelTickRate: 1
+  fuelMeter: {fileID: 0}
   m_currentBoostTime: 0
   m_vehicleResetTimeout: 4
   m_horns: []
@@ -1420,6 +1423,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70e0625eafab2d04f9f15eed1f44dadf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  goalPrefab: {fileID: 1336884059956656, guid: a453ac250ae48814aa6fd0a1e6f8dac7, type: 2}
   resourceHandler: {fileID: 0}
   pickupSpot: {fileID: 4589754897406834}
   state: 0

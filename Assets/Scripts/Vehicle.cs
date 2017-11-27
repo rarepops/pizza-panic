@@ -257,6 +257,7 @@ public class Vehicle : MonoBehaviour
 		fuel -= fuelTickRate * Time.deltaTime;
 		fuelMeter.fillAmount = Mathf.Clamp((fuel / fuelStartLevel), 0, 1);
 
+
 		EngineSound();
 
         if (!isBoosting)
