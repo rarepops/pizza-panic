@@ -34,6 +34,7 @@ public class PlayerInstantiater : MonoBehaviour {
                 GameObject obj = Instantiate(playerPrefab, city.spawnPositions[i], Quaternion.identity);
 				obj.GetComponent<PlayerInput>().playerIndex = (PlayerIndex)i;
 				obj.transform.GetChild(0).GetComponent<MeshRenderer>().material.SetTexture("_MainTex", taxiTextures[i]);
+				obj.transform.LookAt(new Vector3(0, obj.transform.position.y, 0));
 				
 				//.GetComponent<MeshRenderer>().material.SetTexture(0, taxiTextures[i]);
                 city.players.Add(obj.transform);
