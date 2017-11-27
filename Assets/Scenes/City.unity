@@ -16230,97 +16230,6 @@ Transform:
   m_Father: {fileID: 619772025}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &246117738
-Prefab:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
-        type: 2}
-      propertyPath: taxiTextures.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 4764688774114024, guid: 22bbf7de757afb741ae0f0c4f78204c5, type: 2}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4764688774114024, guid: 22bbf7de757afb741ae0f0c4f78204c5, type: 2}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4764688774114024, guid: 22bbf7de757afb741ae0f0c4f78204c5, type: 2}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4764688774114024, guid: 22bbf7de757afb741ae0f0c4f78204c5, type: 2}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4764688774114024, guid: 22bbf7de757afb741ae0f0c4f78204c5, type: 2}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4764688774114024, guid: 22bbf7de757afb741ae0f0c4f78204c5, type: 2}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4764688774114024, guid: 22bbf7de757afb741ae0f0c4f78204c5, type: 2}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4764688774114024, guid: 22bbf7de757afb741ae0f0c4f78204c5, type: 2}
-      propertyPath: m_RootOrder
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
-        type: 2}
-      propertyPath: playerPrefab
-      value: 
-      objectReference: {fileID: 1778001392398604, guid: 152dfdf0e796719479a2a41230463b70,
-        type: 2}
-    - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
-        type: 2}
-      propertyPath: cameraPrefab
-      value: 
-      objectReference: {fileID: 1411292072448474, guid: b45ae37c074819c45a6eb43b9e043804,
-        type: 2}
-    - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
-        type: 2}
-      propertyPath: arrowPrefab
-      value: 
-      objectReference: {fileID: 1255702646492552, guid: 79e8d6bcd687ea9439d2f930a8dc390b,
-        type: 2}
-    - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
-        type: 2}
-      propertyPath: taxiTextures.Array.data[0]
-      value: 
-      objectReference: {fileID: 2800000, guid: 32800854e39c7cd4bb55ac5a2c3cb80b, type: 3}
-    - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
-        type: 2}
-      propertyPath: taxiTextures.Array.data[1]
-      value: 
-      objectReference: {fileID: 2800000, guid: d0309a3f318f80e49ba9ecefc94a85b6, type: 3}
-    - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
-        type: 2}
-      propertyPath: taxiTextures.Array.data[2]
-      value: 
-      objectReference: {fileID: 2800000, guid: a41fae24f9862d744857147bdb228e84, type: 3}
-    - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
-        type: 2}
-      propertyPath: taxiTextures.Array.data[3]
-      value: 
-      objectReference: {fileID: 2800000, guid: b62bb67bb7f55de48842def4f559df4d, type: 3}
-    - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
-        type: 2}
-      propertyPath: playerCanvas
-      value: 
-      objectReference: {fileID: 1497589680519996, guid: 455dfc8d9c0856e4e92ecf2962101689,
-        type: 2}
-    m_RemovedComponents: []
-  m_ParentPrefab: {fileID: 100100000, guid: 22bbf7de757afb741ae0f0c4f78204c5, type: 2}
-  m_IsPrefabParent: 0
 --- !u!1 &247202162
 GameObject:
   m_ObjectHideFlags: 0
@@ -105227,11 +105136,63 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 3, y: 0.5, z: 3}
   m_Center: {x: -1.5, y: 0.3, z: -1.5}
---- !u!1 &1527064111 stripped
+--- !u!1 &1527064111
 GameObject:
+  m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 1964131336221740, guid: 22bbf7de757afb741ae0f0c4f78204c5,
     type: 2}
-  m_PrefabInternal: {fileID: 246117738}
+  m_PrefabInternal: {fileID: 0}
+  serializedVersion: 5
+  m_Component:
+  - component: {fileID: 1527064113}
+  - component: {fileID: 1527064112}
+  - component: {fileID: 1527064114}
+  m_Layer: 0
+  m_Name: PlayerManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1527064112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
+    type: 2}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 1527064111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e574b2a27466de9498e973a3770ad6a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerPrefab: {fileID: 1778001392398604, guid: 152dfdf0e796719479a2a41230463b70,
+    type: 2}
+  cameraPrefab: {fileID: 1411292072448474, guid: b45ae37c074819c45a6eb43b9e043804,
+    type: 2}
+  arrowPrefab: {fileID: 1255702646492552, guid: 79e8d6bcd687ea9439d2f930a8dc390b,
+    type: 2}
+  playerCanvas: {fileID: 1497589680519996, guid: 455dfc8d9c0856e4e92ecf2962101689,
+    type: 2}
+  taxiTextures:
+  - {fileID: 2800000, guid: d0309a3f318f80e49ba9ecefc94a85b6, type: 3}
+  - {fileID: 2800000, guid: b62bb67bb7f55de48842def4f559df4d, type: 3}
+  - {fileID: 2800000, guid: 32800854e39c7cd4bb55ac5a2c3cb80b, type: 3}
+  - {fileID: 2800000, guid: a41fae24f9862d744857147bdb228e84, type: 3}
+--- !u!4 &1527064113
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 4764688774114024, guid: 22bbf7de757afb741ae0f0c4f78204c5,
+    type: 2}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 1527064111}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1527064114
 MonoBehaviour:
   m_ObjectHideFlags: 0
