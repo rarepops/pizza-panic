@@ -9,6 +9,7 @@ public class PlayerInput : MonoBehaviour
     public PlayerIndex playerIndex;
     public bool keyboardControl;
 
+	public float fuel { get; private set; }
     private GamePadState state;
     private GamePadState prevState;
 
@@ -62,6 +63,8 @@ public class PlayerInput : MonoBehaviour
 
 			if(state.Buttons.A == 0){
 				vehicle.Break(0.5f);
+			} else{
+				vehicle.Break(0);
 			}
 
 			if(state.Buttons.X == 0){
