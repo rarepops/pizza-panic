@@ -24,7 +24,7 @@ public class PlayerInstantiater : MonoBehaviour {
         int amount = 0;
 
 		int amountOfPlayers = 4;
-		if(startedThroughMenu){ amountOfPlayers = FindObjectOfType<PlayerOptIn> ().GetAmountOfPlayers (); Debug.Log ("Started through menu."); }
+		if(startedThroughMenu){ amountOfPlayers = PlayerPrefs.GetInt ("players"); Debug.Log ("Started through menu. " + amountOfPlayers); }
 
 		for(int i = 0; i < amountOfPlayers ; i++){
 			GamePadState state = GamePad.GetState((PlayerIndex)i);
