@@ -22,6 +22,8 @@ public class PlayerInstantiaterForMenu : MonoBehaviour {
 
         int amount = 0;
 
+		Debug.Log (playersOptedIn.GetAmountOfPlayers ());
+
 		for(int i = 0; i < playersOptedIn.GetAmountOfPlayers () ; i++){
 			GamePadState state = GamePad.GetState((PlayerIndex)i);
 
