@@ -16237,6 +16237,11 @@ Prefab:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
+        type: 2}
+      propertyPath: taxiTextures.Array.size
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 4764688774114024, guid: 22bbf7de757afb741ae0f0c4f78204c5, type: 2}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -16287,6 +16292,26 @@ Prefab:
       value: 
       objectReference: {fileID: 1255702646492552, guid: 79e8d6bcd687ea9439d2f930a8dc390b,
         type: 2}
+    - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
+        type: 2}
+      propertyPath: taxiTextures.Array.data[0]
+      value: 
+      objectReference: {fileID: 2800000, guid: 32800854e39c7cd4bb55ac5a2c3cb80b, type: 3}
+    - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
+        type: 2}
+      propertyPath: taxiTextures.Array.data[1]
+      value: 
+      objectReference: {fileID: 2800000, guid: d0309a3f318f80e49ba9ecefc94a85b6, type: 3}
+    - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
+        type: 2}
+      propertyPath: taxiTextures.Array.data[2]
+      value: 
+      objectReference: {fileID: 2800000, guid: a41fae24f9862d744857147bdb228e84, type: 3}
+    - target: {fileID: 114255135294626106, guid: 22bbf7de757afb741ae0f0c4f78204c5,
+        type: 2}
+      propertyPath: taxiTextures.Array.data[3]
+      value: 
+      objectReference: {fileID: 2800000, guid: b62bb67bb7f55de48842def4f559df4d, type: 3}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 100100000, guid: 22bbf7de757afb741ae0f0c4f78204c5, type: 2}
   m_IsPrefabParent: 0

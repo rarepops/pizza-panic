@@ -40,7 +40,7 @@ public class PlayerInput : MonoBehaviour
 			else if(state.Triggers.Left > 0)
 			//else if (state.Buttons.LeftShoulder == 0)
             {
-				vehicle.Accelerate(state.Triggers.Left, state.Triggers.Left * -1);
+				vehicle.Accelerate(state.Triggers.Left * -1, state.Triggers.Left);
                 //vehicle.Accelerate(-1);
             }
             else
@@ -48,7 +48,7 @@ public class PlayerInput : MonoBehaviour
                 vehicle.Accelerate(0);
             }
 
-            vehicle.isBoosting = state.Buttons.RightShoulder == 0;
+//            vehicle.isBoosting = state.Buttons.RightShoulder == 0;
 
             if (state.Buttons.Y == 0)
             {
@@ -65,7 +65,9 @@ public class PlayerInput : MonoBehaviour
 			}
 
 			if(state.Buttons.X == 0){
-
+				vehicle.isBoosting = true;
+			} else{
+				vehicle.isBoosting = false; 
 			}
         }
         else
