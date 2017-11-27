@@ -434,7 +434,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1778001392398604}
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.58262956, y: 0.705, z: -16.144756}
+  m_LocalPosition: {x: 0.13440597, y: 0.65, z: -16.340069}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 4435665757057714}
@@ -675,7 +675,7 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 0.5, y: 0.4, z: 1.2}
+  m_Size: {x: 0.5, y: 0.3, z: 1.2}
   m_Center: {x: 0, y: 0.1, z: -0.1}
 --- !u!82 &82160268804399580
 AudioSource:
