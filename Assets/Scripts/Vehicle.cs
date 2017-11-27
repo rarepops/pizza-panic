@@ -35,6 +35,7 @@ public class Vehicle : MonoBehaviour
 
 	public float fuelStartLevel = 100.0f;
 	public float fuelTickRate = 1.0f;
+	public const float fuelTickRateIncreaseOverTime = 0.1f;
 	public Image fuelMeter, stripes;
     public float fuel;
 
@@ -252,6 +253,11 @@ public class Vehicle : MonoBehaviour
 
 	private void Start() {
 		fuel = fuelStartLevel;
+		InvokeRepeating("IncreaseTickRate", 1.0f, 1.0f);
+	}
+
+	private void IncreaseTickRate(){
+		fuelTickRate += fuelTickRateIncreaseOverTime;
 	}
 
 	private void Update()
