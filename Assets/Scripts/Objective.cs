@@ -61,22 +61,22 @@ public class Objective : MonoBehaviour {
         return t;
     }
 
-    private void Update()
+    void FixedUpdate()
     {
-        if (goalObj) { 
-            if (pickupSpot.childCount > 0 && objectiveType != pickupSpot.GetChild(0).GetComponent<Resource>().type)
+        if (goalObj)
+        {
+            if (pickupSpot.childCount <= 0 || (pickupSpot.childCount > 0 && objectiveType != pickupSpot.GetChild(0).GetComponent<Resource>().type))
                 goalRend.enabled = false;
-            else { 
-                if(!goalRend.enabled) { 
+            else
+            {
+                if (!goalRend.enabled)
+                {
                     goalRend.enabled = true;
                 }
             }
         }
-    }
 
-    void FixedUpdate()
-    {
-        switch(state)
+        switch (state)
         {
             case ObjectiveState.Searching:
                 {
