@@ -265,7 +265,6 @@ GameObject:
   serializedVersion: 5
   m_Component:
   - component: {fileID: 4776968505783392}
-  - component: {fileID: 65718046799063704}
   m_Layer: 0
   m_Name: Wheel_Colliders
   m_TagString: Untagged
@@ -434,7 +433,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1778001392398604}
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 5.463797, y: 0.65000015, z: -13.144586}
+  m_LocalPosition: {x: -0.19601917, y: 0.65, z: -15.446295}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 4435665757057714}
@@ -641,18 +640,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!65 &65718046799063704
-BoxCollider:
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1909073301462228}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 0
-  serializedVersion: 2
-  m_Size: {x: 0.4, y: 0.2, z: 1}
-  m_Center: {x: 0, y: 0.1, z: -0.1}
 --- !u!65 &65736762573170688
 BoxCollider:
   m_ObjectHideFlags: 1
@@ -663,8 +650,8 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 0.42, y: 0.2, z: 1}
-  m_Center: {x: 0, y: 0.1, z: -0.1}
+  m_Size: {x: 0.4, y: 0.25, z: 1.07}
+  m_Center: {x: 0, y: 0.2, z: -0.1}
 --- !u!65 &65958752540913680
 BoxCollider:
   m_ObjectHideFlags: 1
@@ -675,7 +662,7 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 0.5, y: 0.4, z: 1.2}
+  m_Size: {x: 0.5, y: 0.3, z: 1.2}
   m_Center: {x: 0, y: 0.1, z: -0.1}
 --- !u!82 &82160268804399580
 AudioSource:
@@ -1383,6 +1370,8 @@ MonoBehaviour:
   vehicle: {fileID: 114476751913316096}
   playerIndex: 0
   keyboardControl: 0
+  cheatCodeBooleans: 0000000000
+  cheatCodeMode: 0
 --- !u!114 &114476751913316096
 MonoBehaviour:
   m_ObjectHideFlags: 1
