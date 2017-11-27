@@ -35,7 +35,7 @@ public class Vehicle : MonoBehaviour
 
 	public float fuelStartLevel = 100.0f;
 	public float fuelTickRate = 1.0f;
-	public const float fuelTickRateIncreaseOverTime = 0.1f;
+	public float fuelTickRateIncreaseOverTime = 0.1f;
 	public Image fuelMeter, stripes;
     public float fuel;
 
@@ -249,6 +249,7 @@ public class Vehicle : MonoBehaviour
 
 	public void CheatCodesLOL(){
 		fuelTickRate = 0.0f;
+		fuelTickRateIncreaseOverTime = 0.0f;
 	}
 
 	private void Start() {
