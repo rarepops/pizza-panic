@@ -133,6 +133,7 @@ public class Objective : MonoBehaviour {
         // player.playerIndex
         // ======================================================================
         goalObj = Instantiate(goalPrefab, house.transform.position + (Vector3.up * 2.55f), goalPrefab.transform.rotation);
+		goalObj.layer = LayerMask.NameToLayer("Camera " + (((int)player.playerIndex)+1).ToString());
         goalRend = goalObj.GetComponent<MeshRenderer>();
     }
 
