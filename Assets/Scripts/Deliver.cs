@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Deliver : MonoBehaviour {
     public Transform pickupSpot;
+	public AudioClip deliverSound;
     private Objective objective;
 
 
@@ -23,6 +24,9 @@ public class Deliver : MonoBehaviour {
 
         if (objective.HasPickedUpObjective() && other.CompareTag("DeliverZone") && objective.house == other.gameObject){ 
             objective.Deliver();
+
+			if(deliverSound)
+				AudioSource.PlayClipAtPoint(deliverSound, transform.position);
         }
     }
 }
