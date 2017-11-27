@@ -30,7 +30,7 @@ public class City : MonoBehaviour {
           
             for(int i = 0; i < players.Count;i++)
             {
-                if (players[i].GetComponent<Vehicle>().fuel <= 50) { 
+                if (players[i].GetComponent<Vehicle>().fuel <= players[i].GetComponent<Vehicle>().fuelStartLevel / 2) { 
                     onePlayerLost = true;
                     break;
                 }
