@@ -16,7 +16,7 @@ public class Trashcan : MonoBehaviour {
 	}
 
     void OnCollisionEnter(Collision collision)
-    {
+	{
         AudioSource.PlayClipAtPoint(hit[UnityEngine.Random.Range(0, hit.Length)], transform.position);
     }
 }
