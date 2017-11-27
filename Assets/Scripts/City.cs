@@ -9,15 +9,44 @@ public class City : MonoBehaviour {
     public List<GameObject> houses;
     public List<Transform> players;
 
+    public bool startedRestart;
+
 	// Use this for initialization
 	void Start ()
     { 
+
 	}
 	
 	// Update is called once per frame
-	void Update () {
-		
+	void Update ()
+    {
+        if (startedRestart)
+        {
+            return;
+        }
+        else
+        {
+            bool onePlayerLost = false;
+          
+            for(int i = 0; i < players.Count;i++)
+            {
+                if (players[i].GetComponent<Vehicle>().fuel <= 50) { 
+                    onePlayerLost = true;
+                    break;
+                }
+            }
+
+            if (onePlayerLost)
+                StartCoroutine(RestartGame());
+        }
 	}
+
+    private IEnumerator RestartGame()
+    {
+        yield return new WaitForSeconds(5);
+
+        UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+    }
 
     public GameObject GetRandomHouse()
     {

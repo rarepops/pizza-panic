@@ -70,8 +70,8 @@ public class PlayerInstantiater : MonoBehaviour {
 				Canvas canvas = Instantiate(playerCanvas).GetComponent<Canvas>();
 				canvas.worldCamera = cam.GetComponent<Camera>();
 				canvas.planeDistance = 0.5f;
-				obj.GetComponent<Vehicle>().fuelMeter = canvas.GetComponentInChildren<Image>();
-				
+				obj.GetComponent<Vehicle>().fuelMeter = canvas.transform.Find("Fuelmeter").GetComponent<Image>();
+                obj.GetComponent<Vehicle>().stripes = canvas.transform.Find("Stripes").GetComponent<Image>();
                 amount++;
 			}
 		}

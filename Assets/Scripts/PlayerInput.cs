@@ -26,6 +26,27 @@ public class PlayerInput : MonoBehaviour
 
     }
 
+	public bool[] cheatCodeBooleans = new bool[5];
+	public bool cheatCodeMode = false;
+
+	//Right, A, Right, Left, Right, RB, Right, Left, A, Y
+
+	void CheatCodesInput(GamePadState state, GamePadState prevState){
+
+		if(state.Buttons.Y == ButtonState.Pressed) { cheatCodeBooleans [0] = true; }
+		else if(state.Buttons.A == ButtonState.Pressed) { cheatCodeBooleans [1] = true; }
+		else if(state.Buttons.RightShoulder == ButtonState.Pressed) { cheatCodeBooleans [2] = true; }
+		else if(state.DPad.Left == ButtonState.Pressed) { cheatCodeBooleans [3] = true; }
+		else if(state.DPad.Right == ButtonState.Pressed) { cheatCodeBooleans [4] = true; }
+
+		bool check = true;
+		for(int i = 0; i < 5; i++){
+			if(cheatCodeBooleans [i] == false){ check = false; }
+		}
+
+		if(check){ vehicle.CheatCodesLOL (); cheatCodeMode = false; }
+	}
+
     void Update()
     {
         if (!keyboardControl)
@@ -33,6 +54,22 @@ public class PlayerInput : MonoBehaviour
 
             prevState = state;
             state = GamePad.GetState(playerIndex);
+
+			//Activating cheat code mode
+			if (prevState.Buttons.Start == ButtonState.Released && state.Buttons.Start == ButtonState.Pressed){
+				if(cheatCodeMode){
+					cheatCodeMode = false;
+				} else {
+					cheatCodeMode = true;
+				}
+			}
+
+			if(cheatCodeMode){
+				CheatCodesInput (state, prevState);
+				return;
+			}
+
+			CheatCodesInput (state, prevState);
 
             vehicle.Steer(state.ThumbSticks.Left.X, state.ThumbSticks.Left.X);
  //           vehicle.Break(state.Triggers.Left);
