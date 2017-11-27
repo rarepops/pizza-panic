@@ -16,7 +16,7 @@ public class ResourceHandler: MonoBehaviour {
 	void Start ()
     {
         resourcePool = new List<Resource>();
-        StartCoroutine(InitResources(4));
+        StartCoroutine(InitResources(3));
 
         city = GetComponent<City>();
 	}
@@ -37,11 +37,17 @@ public class ResourceHandler: MonoBehaviour {
 
     public void ResourceDelivered(Resource res)
     {
-        resourcePool.Remove(res);
-        Destroy(res.gameObject);
+		//        resourcePool.Remove(res);
+		//        Destroy(res.gameObject);
 
-        resourcePool.Add(Instantiate(resourcePrefab, transform.position, UnityEngine.Random.rotationUniform).GetComponent<Resource>());
-    }
+		//       resourcePool.Add(Instantiate(resourcePrefab, transform.position, UnityEngine.Random.rotationUniform).GetComponent<Resource>());
+		Vector3 randFactoryPosition = city.factoryPosition[UnityEngine.Random.Range(0, city.factoryPosition.Count)];
+		Vector3 rndCircle = UnityEngine.Random.onUnitSphere;
+		rndCircle.y = 0;
+		randFactoryPosition += rndCircle * 2;
+		res.transform.position = randFactoryPosition;
+		res.transform.rotation = UnityEngine.Random.rotationUniform;
+	}
 
     IEnumerator InitResources(int numOfRes)
     {
@@ -53,8 +59,10 @@ public class ResourceHandler: MonoBehaviour {
             Vector3 rndCircle = UnityEngine.Random.onUnitSphere;
             rndCircle.y = 0;
             randFactoryPosition += rndCircle * 2;
-            resourcePool.Add(Instantiate(resourcePrefab, randFactoryPosition, UnityEngine.Random.rotationUniform).GetComponent<Resource>());
-            yield return new WaitForSeconds(1);
+			Resource resource = Instantiate(resourcePrefab, randFactoryPosition, UnityEngine.Random.rotationUniform).GetComponent<Resource>();
+			resource.SetType((ResourceType)i);
+			resourcePool.Add(resource);
+            yield return new WaitForSeconds(0.5f);
         }
     }
 }

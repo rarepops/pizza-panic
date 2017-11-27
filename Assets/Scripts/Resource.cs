@@ -9,7 +9,7 @@ public class Resource : MonoBehaviour {
 
     void Start()
     {
-        type = (ResourceType)Random.Range(0, System.Enum.GetNames(typeof(ResourceType)).Length - 1);
+ //       type = (ResourceType)Random.Range(0, System.Enum.GetNames(typeof(ResourceType)).Length - 1);
 
         Color c = GetComponent<MeshRenderer>().material.color;
         
@@ -17,6 +17,10 @@ public class Resource : MonoBehaviour {
 
         gameObject.name = "Resource " + type;
     }
+
+	public void SetType(ResourceType type){
+		this.type = type;
+	}
 }
 
 public enum ResourceType
