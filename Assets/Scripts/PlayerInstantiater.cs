@@ -15,12 +15,11 @@ public class PlayerInstantiater : MonoBehaviour {
 	void Start () {
         City city = FindObjectOfType<City>();
         CameraSplitter camSplit = GetComponent<CameraSplitter>();
-
         List<Camera> cams = new List<Camera>();
 
         int amount = 0;
 
-		for(int i = 0; i < 4; i++){
+		for(int i = 0; i < 4 ; i++){
 			GamePadState state = GamePad.GetState((PlayerIndex)i);
 
 			if(state.IsConnected || i==0)

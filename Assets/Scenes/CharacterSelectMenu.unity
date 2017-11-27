@@ -159,6 +159,12 @@ MonoBehaviour:
   - {fileID: 444804275}
   - {fileID: 1386610166}
   - {fileID: 1651008994}
+  playerPrefab: {fileID: 1778001392398604, guid: 152dfdf0e796719479a2a41230463b70,
+    type: 2}
+  cameraPrefab: {fileID: 1411292072448474, guid: b45ae37c074819c45a6eb43b9e043804,
+    type: 2}
+  arrowPrefab: {fileID: 1255702646492552, guid: 79e8d6bcd687ea9439d2f930a8dc390b,
+    type: 2}
 --- !u!1 &123172607
 GameObject:
   m_ObjectHideFlags: 0
