@@ -13,6 +13,8 @@ public class PlayerInstantiater : MonoBehaviour {
 
 	public Texture[] taxiTextures;
 
+	public bool startedThroughMenu = false;
+
 	// Use this for initialization
 	void Start () {
         City city = FindObjectOfType<City>();
@@ -21,7 +23,10 @@ public class PlayerInstantiater : MonoBehaviour {
 
         int amount = 0;
 
-		for(int i = 0; i < 4 ; i++){
+		int amountOfPlayers = 4;
+		if(startedThroughMenu){ amountOfPlayers = FindObjectOfType<PlayerOptIn> ().GetAmountOfPlayers (); Debug.Log ("Started through menu."); }
+
+		for(int i = 0; i < amountOfPlayers ; i++){
 			GamePadState state = GamePad.GetState((PlayerIndex)i);
 
 			if(state.IsConnected || i==0)
