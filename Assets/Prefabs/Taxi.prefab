@@ -231,9 +231,9 @@ GameObject:
   - component: {fileID: 114608367403843002}
   - component: {fileID: 114945985683671368}
   - component: {fileID: 114815325496164270}
-  - component: {fileID: 135530105569100044}
   - component: {fileID: 65736762573170688}
   - component: {fileID: 82222300926176258}
+  - component: {fileID: 65958752540913680}
   m_Layer: 0
   m_Name: Taxi
   m_TagString: Untagged
@@ -434,7 +434,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1778001392398604}
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.35725638, y: 0.65000015, z: -1.9347485}
+  m_LocalPosition: {x: 5.463797, y: 0.65000015, z: -13.144586}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 4435665757057714}
@@ -664,6 +664,18 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 0.42, y: 0.2, z: 1}
+  m_Center: {x: 0, y: 0.1, z: -0.1}
+--- !u!65 &65958752540913680
+BoxCollider:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1778001392398604}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 0.5, y: 0.4, z: 1.2}
   m_Center: {x: 0, y: 0.1, z: -0.1}
 --- !u!82 &82160268804399580
 AudioSource:
@@ -1397,6 +1409,8 @@ MonoBehaviour:
   fuelStartLevel: 100
   fuelTickRate: 1
   fuelMeter: {fileID: 0}
+  stripes: {fileID: 0}
+  fuel: 0
   m_currentBoostTime: 0
   m_vehicleResetTimeout: 4
   m_horns: []
@@ -1456,18 +1470,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pickupSpot: {fileID: 4589754897406834}
---- !u!135 &135530105569100044
-SphereCollider:
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1778001392398604}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!146 &146099193419244058
 WheelCollider:
   m_ObjectHideFlags: 1
