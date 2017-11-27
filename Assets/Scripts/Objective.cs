@@ -26,6 +26,8 @@ public class Objective : MonoBehaviour {
     private Vehicle vehicle;
     private PlayerInput player;
 
+	public float deliverFuelBonus = 50f;
+
 	// Use this for initialization
 	void Start ()
     {
@@ -111,7 +113,7 @@ public class Objective : MonoBehaviour {
         state = ObjectiveState.Searching;
         Destroy(goalObj);
 
-        vehicle.fuel = Mathf.Clamp(vehicle.fuel + ((vehicle.fuelStartLevel) / 6), 0, vehicle.fuelStartLevel);
+        vehicle.fuel = Mathf.Clamp(vehicle.fuel + deliverFuelBonus, 0, vehicle.fuelStartLevel);
 
         StartCoroutine(SearchForNewObjective());
     }
