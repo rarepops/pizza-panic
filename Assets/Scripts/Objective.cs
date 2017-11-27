@@ -23,11 +23,16 @@ public class Objective : MonoBehaviour {
     public GameObject house;
     public PointAt arrow;
 
+    private Vehicle vehicle;
+    private PlayerInput player;
+
 	// Use this for initialization
 	void Start ()
     {
         resourceHandler = GameObject.FindObjectOfType<ResourceHandler>();   // Just to make sure. I PRESUME THAT ONLY ONE RESOURCEHANDLER EXIST
         city = FindObjectOfType<City>();
+        vehicle = GetComponent<Vehicle>();
+        player = GetComponent<PlayerInput>();
 
         StartCoroutine(SearchForNewObjective());
     }
@@ -61,22 +66,22 @@ public class Objective : MonoBehaviour {
         return t;
     }
 
-    private void Update()
+    void FixedUpdate()
     {
-        if (goalObj) { 
-            if (pickupSpot.childCount > 0 && objectiveType != pickupSpot.GetChild(0).GetComponent<Resource>().type)
+        if (goalObj)
+        {
+            if (pickupSpot.childCount <= 0 || (pickupSpot.childCount > 0 && objectiveType != pickupSpot.GetChild(0).GetComponent<Resource>().type))
                 goalRend.enabled = false;
-            else { 
-                if(!goalRend.enabled) { 
+            else
+            {
+                if (!goalRend.enabled)
+                {
                     goalRend.enabled = true;
                 }
             }
         }
-    }
 
-    void FixedUpdate()
-    {
-        switch(state)
+        switch (state)
         {
             case ObjectiveState.Searching:
                 {
@@ -106,6 +111,8 @@ public class Objective : MonoBehaviour {
         state = ObjectiveState.Searching;
         Destroy(goalObj);
 
+        vehicle.fuel = Mathf.Clamp(vehicle.fuel + ((vehicle.fuelStartLevel) / 6), 0, vehicle.fuelStartLevel);
+
         StartCoroutine(SearchForNewObjective());
     }
 
@@ -122,6 +129,9 @@ public class Objective : MonoBehaviour {
         }
 
         house = city.GetRandomHouse();
+        // ======================================================================
+        // player.playerIndex
+        // ======================================================================
         goalObj = Instantiate(goalPrefab, house.transform.position + (Vector3.up * 2.55f), goalPrefab.transform.rotation);
         goalRend = goalObj.GetComponent<MeshRenderer>();
     }

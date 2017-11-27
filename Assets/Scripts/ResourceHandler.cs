@@ -45,7 +45,7 @@ public class ResourceHandler: MonoBehaviour {
 
     IEnumerator InitResources(int numOfRes)
     {
-        yield return new WaitForSeconds(6);
+        yield return new WaitForSeconds(0.5f);
 
         for (int i = 0; i < numOfRes; i++)
         {
