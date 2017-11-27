@@ -7,6 +7,10 @@ using UnityEngine;
  * Current objective for this player
  */
 public class Objective : MonoBehaviour {
+    public GameObject goalPrefab;
+    private GameObject goalObj;
+    private MeshRenderer goalRend;
+
     public ResourceHandler resourceHandler;
     public Transform pickupSpot;
 
@@ -40,7 +44,7 @@ public class Objective : MonoBehaviour {
             return null;
 
         Transform t = null;
-        float dist = 100000;
+        float dist = 100000; // Fair dice of high randomness
 
         for(int i = 0; i < resourceLocations.Length;i++)
         {
@@ -55,6 +59,19 @@ public class Objective : MonoBehaviour {
         }
 
         return t;
+    }
+
+    private void Update()
+    {
+        if (goalObj) { 
+            if (pickupSpot.childCount > 0 && objectiveType != pickupSpot.GetChild(0).GetComponent<Resource>().type)
+                goalRend.enabled = false;
+            else { 
+                if(!goalRend.enabled) { 
+                    goalRend.enabled = true;
+                }
+            }
+        }
     }
 
     void FixedUpdate()
@@ -87,6 +104,7 @@ public class Objective : MonoBehaviour {
         resourceHandler.ResourceDelivered(pickupSpot.GetChild(0).GetComponent<Resource>());
 
         state = ObjectiveState.Searching;
+        Destroy(goalObj);
 
         StartCoroutine(SearchForNewObjective());
     }
@@ -104,15 +122,19 @@ public class Objective : MonoBehaviour {
         }
 
         house = city.GetRandomHouse();
+        goalObj = Instantiate(goalPrefab, house.transform.position + (Vector3.up * 2.55f), goalPrefab.transform.rotation);
+        goalRend = goalObj.GetComponent<MeshRenderer>();
     }
 
     public bool HasPickedUpObjective()
     {
-        if (state.Equals(ObjectiveState.Searching)) return false;
+        bool pickedUp = false;
 
-        if (pickupSpot.childCount > 0 && objectiveType == pickupSpot.GetChild(0).GetComponent<Resource>().type) return true;
+        if (state.Equals(ObjectiveState.Searching)) pickedUp = false;
 
-        return false;
+        if (pickupSpot.childCount > 0 && objectiveType == pickupSpot.GetChild(0).GetComponent<Resource>().type) pickedUp = true;
+
+        return pickedUp;
     }
 }
 
