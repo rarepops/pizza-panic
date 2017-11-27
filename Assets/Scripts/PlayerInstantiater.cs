@@ -38,21 +38,40 @@ public class PlayerInstantiater : MonoBehaviour {
 				//.GetComponent<MeshRenderer>().material.SetTexture(0, taxiTextures[i]);
                 city.players.Add(obj.transform);
 
-                GameObject arw = Instantiate(arrowPrefab, city.spawnPositions[i], Quaternion.identity);
-                arw.GetComponent<PointAt>().parent = obj.transform;
-                obj.GetComponent<Objective>().arrow = arw.GetComponent<PointAt>();
-                arw.GetComponent<PointAt>().objective = obj.GetComponent<Objective>();
+				// Pointer
+                GameObject arrow = Instantiate(arrowPrefab, city.spawnPositions[i], Quaternion.identity);
+				arrow.layer = LayerMask.NameToLayer("Camera " + (i+1).ToString());
+                arrow.GetComponent<PointAt>().parent = obj.transform;
+                obj.GetComponent<Objective>().arrow = arrow.GetComponent<PointAt>();
+                arrow.GetComponent<PointAt>().objective = obj.GetComponent<Objective>();
 
+				// Camera
                 GameObject cam = Instantiate(cameraPrefab, city.spawnPositions[i] + (Vector3.back * 2), Quaternion.identity);
-                cams.Add(cam.GetComponent<Camera>());
+				Camera camera = cam.GetComponent<Camera>();
+                cams.Add(camera);
 				RPGCamera rpg = cam.GetComponent<RPGCamera>();
 				rpg.Target = obj.transform;
+				switch(i){
+					case 0:
+						camera.cullingMask = LayerMask.GetMask("Default", "Camera 1", "UI", "Water", "TransparentFX", "Ignore Raycast");
+						break;
+					case 1:
+						camera.cullingMask = LayerMask.GetMask("Default", "Camera 2", "UI", "Water", "TransparentFX", "Ignore Raycast");
+						break;
+					case 2:
+						camera.cullingMask = LayerMask.GetMask("Default", "Camera 3", "UI", "Water", "TransparentFX", "Ignore Raycast");
+						break;
+					case 3:
+						camera.cullingMask = LayerMask.GetMask("Default", "Camera 4", "UI", "Water", "TransparentFX", "Ignore Raycast");
+						break;
+				}
 
+				// Fuel and player canvas
 				Canvas canvas = Instantiate(playerCanvas).GetComponent<Canvas>();
 				canvas.worldCamera = cam.GetComponent<Camera>();
 				canvas.planeDistance = 0.5f;
 				obj.GetComponent<Vehicle>().fuelMeter = canvas.GetComponentInChildren<Image>();
-
+				
                 amount++;
 			}
 		}
