@@ -9,7 +9,9 @@ public class PlayerInput : MonoBehaviour
     public PlayerIndex playerIndex;
     public bool keyboardControl;
 
-	public float fuel { get; private set; }
+
+
+
     private GamePadState state;
     private GamePadState prevState;
 
@@ -21,6 +23,7 @@ public class PlayerInput : MonoBehaviour
     private void Start()
     {
         vehicle.playerIndex = playerIndex;
+
     }
 
     void Update()

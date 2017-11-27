@@ -6,6 +6,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using XInputDotNetPure; // Required in C#
+using UnityEngine.UI;
 
 public class Vehicle : MonoBehaviour
 {
@@ -31,7 +32,13 @@ public class Vehicle : MonoBehaviour
 
     public bool isBoosting;
 
-    public enum DriveType
+
+	public float fuelStartLevel = 100.0f;
+	public float fuelTickRate = 1.0f;
+	public Image fuelMeter;
+	public float fuel { get; private set; }
+
+	public enum DriveType
     {
         FWD,
         RWD,
@@ -239,9 +246,18 @@ public class Vehicle : MonoBehaviour
         }
     }
 
-    private void Update()
+
+	private void Start() {
+		fuel = fuelStartLevel;
+	}
+
+	private void Update()
     {
-        EngineSound();
+
+		fuel -= fuelTickRate * Time.deltaTime;
+		fuelMeter.fillAmount = Mathf.Clamp((fuel / fuelStartLevel), 0, 1);
+
+		EngineSound();
 
         if (!isBoosting)
         {

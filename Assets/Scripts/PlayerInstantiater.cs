@@ -2,12 +2,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 using XInputDotNetPure; // Required in C#
+using UnityEngine.UI;
 
 public class PlayerInstantiater : MonoBehaviour {
 
 	public GameObject playerPrefab;
     public GameObject cameraPrefab;
     public GameObject arrowPrefab;
+	public GameObject playerCanvas;
 
 	public Texture[] taxiTextures;
 
@@ -41,6 +43,11 @@ public class PlayerInstantiater : MonoBehaviour {
                 cams.Add(cam.GetComponent<Camera>());
 				RPGCamera rpg = cam.GetComponent<RPGCamera>();
 				rpg.Target = obj.transform;
+
+				Canvas canvas = Instantiate(playerCanvas).GetComponent<Canvas>();
+				canvas.worldCamera = cam.GetComponent<Camera>();
+				canvas.planeDistance = 0.5f;
+				obj.GetComponent<Vehicle>().fuelMeter = canvas.GetComponentInChildren<Image>();
 
                 amount++;
 			}
