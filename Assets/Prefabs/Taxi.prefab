@@ -1371,6 +1371,8 @@ MonoBehaviour:
   vehicle: {fileID: 114476751913316096}
   playerIndex: 0
   keyboardControl: 0
+  cheatCodeBooleans: 0000000000
+  cheatCodeMode: 0
 --- !u!114 &114476751913316096
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1397,6 +1399,7 @@ MonoBehaviour:
   fuelStartLevel: 100
   fuelTickRate: 1
   fuelMeter: {fileID: 0}
+  fuel: 0
   m_currentBoostTime: 0
   m_vehicleResetTimeout: 4
   m_horns: []

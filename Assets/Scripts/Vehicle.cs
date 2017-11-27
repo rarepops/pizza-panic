@@ -246,6 +246,9 @@ public class Vehicle : MonoBehaviour
         }
     }
 
+	public void CheatCodesLOL(){
+		fuelTickRate = 0.0f;
+	}
 
 	private void Start() {
 		fuel = fuelStartLevel;
