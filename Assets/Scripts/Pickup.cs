@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Pickup : MonoBehaviour {
     public Transform pickupSpot;
+	public AudioClip pickupSound;
 
 	// Use this for initialization
 	void Start () {
@@ -37,7 +38,8 @@ public class Pickup : MonoBehaviour {
             other.transform.position = pickupSpot.position;
             other.transform.rotation = pickupSpot.rotation;
             other.transform.parent = pickupSpot;
-
+			if(pickupSound)
+				AudioSource.PlayClipAtPoint(pickupSound, transform.position);
 
         }
     }

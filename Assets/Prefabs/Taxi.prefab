@@ -1428,6 +1428,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pickupSpot: {fileID: 4589754897406834}
+  pickupSound: {fileID: 8300000, guid: a03fa00873be00b44856bada519107d3, type: 3}
 --- !u!114 &114693050213109626
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1472,6 +1473,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pickupSpot: {fileID: 4589754897406834}
+  deliverSound: {fileID: 8300000, guid: 52b6076aaee3a614f9312a5174c7ef70, type: 3}
 --- !u!146 &146099193419244058
 WheelCollider:
   m_ObjectHideFlags: 1
