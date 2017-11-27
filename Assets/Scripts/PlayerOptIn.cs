@@ -7,24 +7,21 @@ using UnityEngine.SceneManagement;
 public class PlayerOptIn : MonoBehaviour {
 
 	public GameObject carPrefab;
-	[HideInInspector]
-	private bool[] playerConnectionState = { true, false, false, false };
+	public bool[] playerConnectionState = { false, false, false, false };
 	public GameObject[] CarModels = new GameObject[4];
-	private GamePadState[] gamePadStates = new GamePadState[4];
+	public GamePadState[] gamePadStates = new GamePadState[4];
 
 	public GameObject playerPrefab;
 	public GameObject cameraPrefab;
 	public GameObject arrowPrefab;
 	private int amountOfPlayers;
 
-	void Awake(){
-		DontDestroyOnLoad (this);
-	}
 
 	void Start(){
 		for(int i = 1; i < 4; i++){
 			CarModels [i].GetComponent<MeshRenderer> ().enabled = false;	
-		}	
+		}
+		playerConnectionState [0] = true;
 	}
 
 	void Update(){	
@@ -38,6 +35,7 @@ public class PlayerOptIn : MonoBehaviour {
 					CarModels [i].GetComponent<MeshRenderer> ().enabled = true;
 				} else {
 					if(i != 0){
+						playerConnectionState [i] = false;
 						CarModels [i].GetComponent<MeshRenderer> ().enabled = false;
 					}
 				}
@@ -46,7 +44,6 @@ public class PlayerOptIn : MonoBehaviour {
 
 		if(gamePadStates[0].Buttons.Start == ButtonState.Pressed){
 			StartPlayerInstantiate ();
-
 		}
 	}
 
@@ -60,8 +57,9 @@ public class PlayerOptIn : MonoBehaviour {
 		return value;
 	}
 
-	public void StartPlayerInstantiate(){
-
+	public void StartPlayerInstantiate()
+	{
+		PlayerPrefs.SetInt ("players", GetAmountOfPlayers());
 		SceneManager.LoadScene ("City");
 
 	}

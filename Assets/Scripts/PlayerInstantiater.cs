@@ -24,7 +24,7 @@ public class PlayerInstantiater : MonoBehaviour {
         int amount = 0;
 
 		int amountOfPlayers = 4;
-		if(startedThroughMenu){ amountOfPlayers = FindObjectOfType<PlayerOptIn> ().GetAmountOfPlayers (); Debug.Log ("Started through menu."); }
+		if(startedThroughMenu){ amountOfPlayers = PlayerPrefs.GetInt ("players"); Debug.Log ("Started through menu. " + amountOfPlayers); }
 
 		for(int i = 0; i < amountOfPlayers ; i++){
 			GamePadState state = GamePad.GetState((PlayerIndex)i);
@@ -34,6 +34,7 @@ public class PlayerInstantiater : MonoBehaviour {
                 GameObject obj = Instantiate(playerPrefab, city.spawnPositions[i], Quaternion.identity);
 				obj.GetComponent<PlayerInput>().playerIndex = (PlayerIndex)i;
 				obj.transform.GetChild(0).GetComponent<MeshRenderer>().material.SetTexture("_MainTex", taxiTextures[i]);
+				obj.transform.LookAt(new Vector3(0, obj.transform.position.y, 0));
 				
 				//.GetComponent<MeshRenderer>().material.SetTexture(0, taxiTextures[i]);
                 city.players.Add(obj.transform);
