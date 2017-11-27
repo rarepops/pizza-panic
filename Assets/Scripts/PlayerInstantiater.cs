@@ -9,6 +9,8 @@ public class PlayerInstantiater : MonoBehaviour {
     public GameObject cameraPrefab;
     public GameObject arrowPrefab;
 
+	public Texture[] taxiTextures;
+
 	// Use this for initialization
 	void Start () {
         City city = FindObjectOfType<City>();
@@ -25,6 +27,9 @@ public class PlayerInstantiater : MonoBehaviour {
             {
                 GameObject obj = Instantiate(playerPrefab, city.spawnPositions[i], Quaternion.identity);
 				obj.GetComponent<PlayerInput>().playerIndex = (PlayerIndex)i;
+				obj.transform.GetChild(0).GetComponent<MeshRenderer>().material.SetTexture("_MainTex", taxiTextures[i]);
+				
+				//.GetComponent<MeshRenderer>().material.SetTexture(0, taxiTextures[i]);
                 city.players.Add(obj.transform);
 
                 GameObject arw = Instantiate(arrowPrefab, city.spawnPositions[i], Quaternion.identity);

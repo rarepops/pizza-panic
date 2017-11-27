@@ -31,15 +31,17 @@ public class PlayerInput : MonoBehaviour
             state = GamePad.GetState(playerIndex);
 
             vehicle.Steer(state.ThumbSticks.Left.X, state.ThumbSticks.Left.X);
-            vehicle.Break(state.Triggers.Left);
+ //           vehicle.Break(state.Triggers.Left);
 
             if (state.Triggers.Right > 0)
             {
                 vehicle.Accelerate(state.Triggers.Right, state.Triggers.Right);
             }
-            else if (state.Buttons.LeftShoulder == 0)
+			else if(state.Triggers.Left > 0)
+			//else if (state.Buttons.LeftShoulder == 0)
             {
-                vehicle.Accelerate(-1);
+				vehicle.Accelerate(state.Triggers.Left, state.Triggers.Left * -1);
+                //vehicle.Accelerate(-1);
             }
             else
             {
@@ -48,15 +50,23 @@ public class PlayerInput : MonoBehaviour
 
             vehicle.isBoosting = state.Buttons.RightShoulder == 0;
 
-            if (state.Buttons.B == 0)
+            if (state.Buttons.Y == 0)
             {
                 vehicle.ResetVehicle();
             }
 
-            if (state.Buttons.A == 0)
+            if (state.Buttons.B == 0)
             {
                 vehicle.Horn();
             }
+
+			if(state.Buttons.A == 0){
+				vehicle.Break(0.5f);
+			}
+
+			if(state.Buttons.X == 0){
+
+			}
         }
         else
         {
