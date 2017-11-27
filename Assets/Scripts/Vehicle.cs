@@ -36,7 +36,7 @@ public class Vehicle : MonoBehaviour
 	public float fuelStartLevel = 100.0f;
 	public float fuelTickRate = 1.0f;
 	public Image fuelMeter;
-	public float fuel { get; private set; }
+    public float fuel;
 
 	public enum DriveType
     {
