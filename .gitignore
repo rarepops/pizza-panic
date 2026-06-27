@@ -38,3 +38,10 @@ ExportedObj/
 ehthumbs.db
 Thumbs.db
 /.vs/
+
+# ============ #
+# Editor cruft #
+# ============ #
+*.leu
+*~
+StyleCop.Cache
